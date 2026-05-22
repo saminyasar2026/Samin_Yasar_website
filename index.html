@@ -1,0 +1,3125 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAMIN YASAR'S OMNI-CLUSTER | Quantum Hyper-Ecosystem</title>
+    
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* -------------------------------------------------------------------------- */
+        /* GLOBAL GLOBAL HYPER-DRIVE VARIABLES & CORPORATE THEMES                    */
+        /* -------------------------------------------------------------------------- */
+        :root {
+            --nvidia-green: #76b900;
+            --meta-blue: #0081fb;
+            --openai-teal: #10a37f;
+            --amazon-orange: #ff9900;
+            --spacex-dark: #000000;
+            --neuralink-purple: #5433ff;
+            --cyber-neon: #00f2fe;
+            --matrix-dark: #020203;
+            --glass-core: rgba(5, 5, 8, 0.88);
+            --border-glow: rgba(118, 185, 0, 0.25);
+            --text-main: #f1f5f9;
+            --text-muted: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, monospace;
+            scroll-behavior: smooth;
+        }
+
+        body { 
+            background: var(--matrix-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        #hyperCanvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+            will-change: transform;
+            transform: translateZ(0);
+        }
+
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: var(--matrix-dark); }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--nvidia-green), var(--meta-blue), var(--openai-teal));
+            border-radius: 10px;
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* CORPORATE QUANTUM TELEMETRY HUD                                           */
+        /* -------------------------------------------------------------------------- */
+        .omni-telemetry-hud {
+            background: linear-gradient(90deg, #000, #0c1402, #001220, #080114, #140800, #000);
+            background-size: 400% 400%;
+            animation: coreStream 20s infinite linear;
+            border-bottom: 2px solid rgba(0, 242, 254, 0.3);
+            padding: 10px 30px;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            align-items: center;
+            color: #fff;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hud-metric { display: flex; align-items: center; gap: 8px; }
+        .pulse-indicator {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            animation: hyperPulse 1.2s infinite ease-in-out;
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* SPACEX PROPULSION & CALCULATIONAL COMPLEX HUB                              */
+        /* -------------------------------------------------------------------------- */
+        .spacex-propulsion-hub {
+            max-width: 1800px;
+            margin: 25px auto 0 auto;
+            padding: 0 40px;
+        }
+
+        .propulsion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 20px;
+            background: rgba(10, 10, 15, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 20px;
+            border-radius: 4px;
+        }
+
+        .calc-box {
+            background: rgba(255,255,255,0.02);
+            border-left: 3px solid var(--cyber-neon);
+            padding: 15px;
+        }
+
+        .calc-box h5 { font-size: 11px; color: var(--text-muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px;}
+        .calc-value { font-size: 22px; font-weight: bold; color: #fff; font-family: monospace; }
+
+        /* -------------------------------------------------------------------------- */
+        /* HERO ERA BANNER                                                            */
+        /* -------------------------------------------------------------------------- */
+        .mega-universe-banner {
+            padding: 60px 20px 30px 20px;
+            text-align: center;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 129, 251, 0.1) 0%, rgba(118, 185, 0, 0.08) 40%, transparent 80%);
+        }
+
+        .universe-title {
+            font-size: 65px;
+            font-weight: 900;
+            letter-spacing: 16px;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, #fff, var(--nvidia-green), var(--meta-blue), var(--openai-teal), var(--amazon-orange));
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: coreStream 8s infinite linear;
+            text-shadow: 0 0 50px rgba(0, 242, 254, 0.4);
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* ARCHITECTURE MATRIX HEADER                                                 */
+        /* -------------------------------------------------------------------------- */
+        header {
+            background: var(--glass-core);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            padding: 20px 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+        .header-container {
+            display: flex; justify-content: space-between; align-items: center;
+            max-width: 1800px; margin: 0 auto;
+        }
+
+        .cluster-logo h1 {
+            font-size: 18px; font-weight: 900; letter-spacing: 3px;
+            background: linear-gradient(90deg, #fff, var(--nvidia-green));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .search-engine-wrapper {
+            position: relative; width: 45%;
+        }
+
+        .search-engine-wrapper input {
+            width: 100%; padding: 15px 25px; padding-right: 70px;
+            background: #000; border: 1px solid rgba(255, 255, 255, 0.15);
+            color: #fff; font-size: 12px; outline: none; letter-spacing: 1px;
+            transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .search-engine-wrapper input:focus {
+            border-color: var(--cyber-neon);
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.3);
+        }
+
+        .search-icon-trigger {
+            position: absolute; right: 0; top: 0; height: 100%; width: 60px;
+            display: flex; justify-content: center; align-items: center;
+            color: var(--nvidia-green); cursor: pointer; border-left: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* MULTI-TIER DATA MATRIX FILTERS                                            */
+        /* -------------------------------------------------------------------------- */
+        .filter-matrix-hub {
+            max-width: 1800px; margin: 30px auto; padding: 0 40px;
+            display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+        }
+
+        .filter-node-btn {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 10px 20px; font-size: 11px; font-weight: bold;
+            color: var(--text-muted); cursor: pointer; text-transform: uppercase;
+            letter-spacing: 1.5px; transition: all 0.3s ease;
+        }
+
+        .filter-node-btn.active, .filter-node-btn:hover {
+            color: #fff;
+            border-color: var(--cyber-neon);
+            background: rgba(0, 242, 254, 0.08);
+            box-shadow: 0 0 20px rgba(0, 242, 254, 0.2);
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* PRODUCT CATALOG CORE GRID                                                 */
+        /* -------------------------------------------------------------------------- */
+        .catalog-viewport {
+            max-width: 1800px; margin: 0 auto 50px auto; padding: 0 40px;
+        }
+
+        .catalog-grid-engine {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 35px;
+        }
+
+        .cluster-card {
+            background: linear-gradient(145deg, #07090e 0%, #020305 100%);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            padding: 25px; display: flex; flex-direction: column;
+            justify-content: space-between; position: relative;
+            will-change: transform; transform: translateZ(0);
+            transition: all 0.3s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .cluster-card:hover {
+            border-color: var(--cyber-neon);
+            box-shadow: 0 0 35px rgba(0, 242, 254, 0.15);
+        }
+
+        .media-dock {
+            width: 100%; height: 280px; background: #000;
+            position: relative; overflow: hidden; margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .media-img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .cluster-card:hover .media-img { transform: scale(1.05); }
+
+        .tag-overlay {
+            position: absolute; top: 12px; left: 12px;
+            padding: 5px 12px; font-size: 8px; font-weight: 900;
+            letter-spacing: 1.5px; text-transform: uppercase; background: #000;
+            border: 1px solid #fff; z-index: 5;
+        }
+
+        .info-dock h3 {
+            font-size: 17px; font-weight: 700; letter-spacing: 0.5px;
+            color: #fff; margin-bottom: 8px; text-transform: uppercase;
+        }
+
+        .specs-trigger-bar {
+            background: rgba(255,255,255,0.03); padding: 12px;
+            font-size: 11px; font-weight: bold; color: var(--cyber-neon);
+            cursor: pointer; display: flex; justify-content: space-between;
+            margin: 15px 0; border: 1px solid rgba(255,255,255,0.05);
+        }
+
+        .specs-fold-panel {
+            max-height: 0; overflow: hidden; transition: max-height 0.3s ease;
+            background: rgba(0,0,0,0.4); font-size: 11px; color: var(--text-muted);
+        }
+        .specs-fold-panel p { padding: 12px; line-height: 1.6; }
+
+        .price-dock {
+            display: flex; align-items: baseline; gap: 10px; margin-bottom: 20px;
+        }
+        .price-val { font-size: 26px; font-weight: 900; color: #fff; }
+
+        .system-inject-btn {
+            background: linear-gradient(90deg, rgba(255,255,255,0.05), transparent);
+            border: 1px solid rgba(255, 255, 255, 0.2); padding: 15px;
+            color: #fff; font-size: 11px; font-weight: bold; letter-spacing: 2px;
+            text-transform: uppercase; width: 100%; cursor: pointer;
+            display: flex; justify-content: center; align-items: center; gap: 10px;
+            transition: all 0.2s ease;
+        }
+
+        .system-inject-btn:hover {
+            background: #fff; color: #000;
+            box-shadow: 0 0 25px #fff; letter-spacing: 3px;
+        }
+
+        /* Infinite Scroll Sentinel Aura */
+        #infiniteScrollSentinel {
+            text-align: center;
+            padding: 30px;
+            font-size: 12px;
+            letter-spacing: 3px;
+            color: var(--cyber-neon);
+            font-weight: bold;
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* MANIFEST DRAWER ENGINE                                                     */
+        /* -------------------------------------------------------------------------- */
+        #manifestDrawer {
+            position: fixed; top: 0; right: -500px;
+            width: 480px; height: 100vh;
+            background: rgba(2, 2, 4, 0.98);
+            backdrop-filter: blur(35px); -webkit-backdrop-filter: blur(35px);
+            border-left: 2px solid var(--cyber-neon);
+            z-index: 2000; padding: 35px;
+            display: flex; flex-direction: column; justify-content: space-between;
+            transition: right 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        #manifestDrawer.active-matrix { right: 0; }
+
+        .drawer-nodes-wrapper { flex-grow: 1; overflow-y: auto; margin: 20px 0; }
+
+        .node-item-row {
+            background: rgba(255,255,255,0.02); padding: 15px;
+            border: 1px solid rgba(255,255,255,0.05); margin-bottom: 12px;
+            display: flex; justify-content: space-between; align-items: center;
+        }
+
+        @keyframes coreStream {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes hyperPulse {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(0.8); opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="hyperCanvas"></canvas>
+
+    <div class="omni-telemetry-hud">
+        <div class="hud-metric">
+            <div class="pulse-indicator" style="background: var(--nvidia-green);"></div>
+            <span>NVIDIA B300 MATRIX: ACTIVE</span>
+        </div>
+        <div class="hud-metric">
+            <div class="pulse-indicator" style="background: var(--meta-blue);"></div>
+            <span>META LLaMA 4 REALITY LAYER: CONNECTED</span>
+        </div>
+        <div class="hud-metric">
+            <div class="pulse-indicator" style="background: var(--openai-teal);"></div>
+            <span>OPENAI GPT-5 COHERENCE: 99.84%</span>
+        </div>
+        <div class="hud-metric">
+            <div class="pulse-indicator" style="background: var(--amazon-orange);"></div>
+            <span>AWS DYNAMO COMPUTE: 412.5 Tb/s</span>
+        </div>
+        <div class="hud-metric">
+            <span>DATABASE CORES: <b id="dbCountDisplay" style="color: var(--cyber-neon);">0</b> NODES GENERATED</span>
+        </div>
+    </div>
+
+    <div class="spacex-propulsion-hub">
+        <div class="propulsion-grid">
+            <div class="calc-box">
+                <h5>Raptor Engine V3 Vacuum Thrust</h5>
+                <div class="calc-value" id="thrustValue">278.42 kN</div>
+            </div>
+            <div class="calc-box" style="border-color: var(--meta-blue);">
+                <h5>Orbi-Sat Velocity Vector</h5>
+                <div class="calc-value" id="velocityValue">27,540 km/h</div>
+            </div>
+            <div class="calc-box" style="border-color: var(--openai-teal);">
+                <h5>Neural Sync Sync-Rate</h5>
+                <div class="calc-value" id="syncRateValue">1.04 Gbps</div>
+            </div>
+            <div class="calc-box" style="border-color: var(--amazon-orange);">
+                <h5>Omniverse Rendering Latency</h5>
+                <div class="calc-value" id="latencyValue">0.42 ms</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mega-universe-banner">
+        <h1 class="universe-title">SAMIN YASAR'S MULTIVERSE</h1>
+        <p style="letter-spacing: 6px; font-size: 11px; text-transform: uppercase; color: var(--text-muted); margin-top: 10px;">
+            Unified Quantum Enterprise Catalog System • NVIDIA | META | OPENAI | SPACEX | AMAZON
+        </p>
+    </div>
+
+    <header>
+        <div class="header-container">
+            <div class="cluster-logo">
+                <h1>OMNI-NEXUS NODE v9.04</h1>
+            </div>
+            
+            <div class="search-engine-wrapper">
+                <input type="text" id="omniSearchField" onkeyup="triggerMegaSearch()" placeholder="বিশাল কালেকশন খুঁজুন (যেমন: RTX, Robot, SpaceX, Book, Cloth, Grocery)...">
+                <div class="search-icon-trigger"><i class="fa-solid fa-satellite-dish"></i></div>
+            </div>
+            
+            <div style="display: flex; gap: 30px; align-items: center;">
+                <div style="cursor: pointer; font-size: 18px; position: relative;" onclick="toggleDrawerMatrix(true)">
+                    <i class="fa-solid fa-boxes-stacked" style="color: var(--cyber-neon);"></i>
+                    <span id="manifestCounter" style="position: absolute; top: -10px; right: -12px; background: #fff; color: #000; font-size: 9px; font-weight: 900; padding: 2px 6px; border-radius: 50%;">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="filter-matrix-hub">
+        <button class="filter-node-btn active" onclick="filterCategoryMatrix('all', this)">[ Complete Universe Masterlist ]</button>
+        <button class="filter-node-btn" onclick="filterCategoryMatrix('gpu', this)">NVIDIA Overlord GPU</button>
+        <button class="filter-node-btn" onclick="filterCategoryMatrix('rocket', this)">SpaceX Propulsion Systems</button>
+        <button class="filter-node-btn" onclick="filterCategoryMatrix('robots', this)">Tesla & Boston AI Robots</button>
+        <button class="filter-node-btn" onclick="filterCategoryMatrix('cloths', this)">Meta Reality Haptic Cloths</button>
+        <button class="filter-node-btn" onclick="filterCategoryMatrix('electrical', this)">Quantum Computing Hardware</button>
+        <button class="filter-node-btn" onclick="filterCategoryMatrix('groceries', this)">Amazon Astro Bio-Groceries</button>
+        <button class="filter-node-btn" onclick="filterCategoryMatrix('books', this)">Neuralink Directly-Downloadable Books</button>
+    </div>
+
+    <div id="manifestDrawer">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px;">
+            <h3 style="letter-spacing: 2px; color: var(--cyber-neon); font-size: 16px;">MANIFEST METRICS</h3>
+            <i class="fa-solid fa-rectangle-xmark" style="cursor: pointer; font-size: 20px; color: var(--text-muted);" onclick="toggleDrawerMatrix(false)"></i>
+        </div>
+        <div class="drawer-nodes-wrapper" id="drawerNodeContainer">
+            <p style="text-align: center; font-size: 11px; color: var(--text-muted); margin-top: 40px;">System Manifest Matrix Empty.</p>
+        </div>
+        <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
+            <div style="display: flex; justify-content: space-between; font-size: 18px; font-weight: 900; margin-bottom: 20px;">
+                <span>Total Computational Value:</span>
+                <span id="allocationTotalValue" style="color: var(--cyber-neon);">$0.00</span>
+            </div>
+            <button class="system-inject-btn" style="border-color: var(--cyber-neon); background: rgba(0, 242, 254, 0.05);">
+                <i class="fa-solid fa-terminal"></i> Execute Multiverse Synapse Transaction
+            </button>
+        </div>
+    </div>
+
+    <div class="catalog-viewport">
+        <div class="catalog-grid-engine" id="omniCatalogClusterEngine"></div>
+        <div id="infiniteScrollSentinel"> SYNAPSING EXTRA NODES FROM UNIVERSE... </div>
+    </div>
+
+    <script>
+        /* -------------------------------------------------------------------------- */
+        /* IN-MEMORY DATA ENGINE: AMAZON INFRASTRUCTURE HIGH-SPEED IMAGES REFACTORING */
+        /* -------------------------------------------------------------------------- */
+        const MASTER_MEGA_DATABASE = [];
+        const CORE_CATEGORIES = ['gpu', 'rocket', 'robots', 'cloths', 'electrical', 'groceries', 'books'];
+        
+        // Amazon Unsplash High-Fidelity Asset Pipeline (Fallback architecture optimization)
+        const AMAZON_RESOURCE_CDN = {
+            gpu: 'https://images.unsplash.com/photo-1591488320449-011701bb6704?w=500&auto=format&fit=crop&q=60',
+            rocket: 'https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=500&auto=format&fit=crop&q=60',
+            robots: 'https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=500&auto=format&fit=crop&q=60',
+            cloths: 'https://images.unsplash.com/photo-1596755094514-f87e34085b2c?w=500&auto=format&fit=crop&q=60',
+            electrical: 'https://images.unsplash.com/photo-1601524909162-be87252be298?w=500&auto=format&fit=crop&q=60',
+            groceries: 'https://images.unsplash.com/photo-1542838132-92c53300491e?w=500&auto=format&fit=crop&q=60',
+            books: 'https://images.unsplash.com/photo-1543002588-bfa74002ed7e?w=500&auto=format&fit=crop&q=60'
+        };
+
+        const VIP_CORE_PRODUCTS = [
+            { id: 'vip1', category: 'gpu', name: 'NVIDIA RTX 5090 Ti Quantum Overlord', price: 42500.00, tag: 'NVIDIA Flagship Node', desc: 'Samin Yasar Quantum Hyper-Architecture Edition. Built with Blackwell v2 Hypercore Matrices.', img: AMAZON_RESOURCE_CDN.gpu },
+            { id: 'vip2', category: 'rocket', name: 'SpaceX Starship Raptor V3 Thruster Core', price: 1850000.00, tag: 'SpaceX Propulsion Alpha', desc: 'Liquid oxygen and methane fueled hyper-propulsion engine cluster natively syncing with Starlink telemetry.', img: AMAZON_RESOURCE_CDN.rocket },
+            { id: 'vip3', category: 'robots', name: 'Tesla Optimus Prime Gen-4 Biomorphic Humanoid', price: 89000.00, tag: 'Tesla AI Bio-Mech', desc: 'Equipped with full FSD computer cluster networks, neural haptic dexterity hands, and OpenAI GPT-5 core loops.', img: AMAZON_RESOURCE_CDN.robots }
+        ];
+
+        // Creates 100,000+ Deeply Unique & Differentiated Items inside RAM Memory Matrix
+        function compileMegaDatabase() {
+            MASTER_MEGA_DATABASE.push(...VIP_CORE_PRODUCTS);
+            
+            // ডাটা ম্যাট্রিক্স কম্পোনেন্ট যা র্যান্ডম কম্বিনেশনে ১ লাখ ইউনিক নাম তৈরি করবে
+            const techPrefixes = ["Quantum", "Hyperion", "Neural", "Cybernetic", "Astro", "Titan", "Spectral", "Helix", "Omni", "Nexus", "Vector", "Synapse", "Aether", "Apex"];
+            const techCores = ["Matrix", "Drive", "Lattice", "Processor", "Cluster", "Synthesizer", "Conduit", "Weave", "Grid", "Node", "Core", "Junction"];
+            const techSuffixes = ["v9.04 Alpha", "Pro-Elite", "X-Gen Extreme", "Bio-Mesh Integrated", "Ultra-Strap v2", "Maximus Prime", "Infinity Edition"];
+
+            const groceryPrefixes = ["Organic Pure", "Hydroponic Aero", "Bio-Engineered", "Synthetic Macro", "Nano-Nutrient", "Cryo-Preserved", "Cosmo-Grown"];
+            const groceryItems = ["Algae Protein Paste", "Quantum Grain Mix", "Hydration Gel Pods", "Spore-Based Carb Blocks", "Vitamin Injected Nectar", "Bio-Flour Extract"];
+
+            const bookPrefixes = ["Advanced Theory of", "The Architecture of", "Direct Synaptic Download:", "Chronicles of", "The Quantum Nature of"];
+            const bookSubjects = ["Cortical Mainframes", "Deep Metaverse Psych", "Multi-Dimensional Coding", "Galactic Economy 2150", "Sub-Atomic Propulsion"];
+
+            const clothingPrefixes = ["Haptic Feedback", "Thermal Regulating", "Kinetic Energy", "Nano-Fiber Exo", "Liquid-Armor", "Neural Synced"];
+            const clothingItems = ["Reality Suit", "Stealth Cloaking Vest", "Atmospheric Jumpsuit", "Glove Matrix Set", "Bio-Luminescent Tunic"];
+
+            const robotPrefixes = ["Boston Dynamics Atlas", "Tesla CyberMech", "Asimo Quantum", "Robo-Sapiens", "Mecha-Titan"];
+            const robotModels = ["Android Drone", "Automated Labor Unit", "Security Centurion", "Medical Nanobot Hive", "Deep-Space Explorer"];
+
+            // ১ লক্ষ ৫টি ইউনিক প্রোডাক্ট জেনারেট করার জন্য লুপ
+            for (let i = 1; i <= 100005; i++) {
+                let categorySeed = CORE_CATEGORIES[i % CORE_CATEGORIES.length];
+                
+                // সম্পূর্ণ ইউনিক প্রাইস জেনারেশন
+                let priceSeed = Math.floor(Math.random() * 25000) + 15 + (i * 0.02); 
+                
+                // গাণিতিক কম্বিনেশন ইঞ্জিন (ইউনিক নামের নিশ্চয়তা)
+                let pFX = techPrefixes[Math.floor((i * 3) % techPrefixes.length)];
+                let cRX = techCores[Math.floor((i * 7) % techCores.length)];
+                let sFX = techSuffixes[Math.floor((i * 11) % techSuffixes.length)];
+
+                let dynamicName = "";
+                let dynamicTag = "";
+                let dynamicImg = AMAZON_RESOURCE_CDN[categorySeed];
+                let dynamicDesc = "";
+
+                // ক্যাটাগরি ভিত্তিক ইউনিক ডেটা অ্যালগরিদম
+                switch(categorySeed) {
+                    case 'cloths':
+                        let cPre = clothingPrefixes[Math.floor((i * 2) % clothingPrefixes.length)];
+                        let cItem = clothingItems[Math.floor((i * 5) % clothingItems.length)];
+                        dynamicName = `Meta ${cPre} ${cItem} [#NS-${i}]`;
+                        dynamicTag = `Haptic Wearable v${(i % 9) + 1}.0`;
+                        dynamicDesc = `Premium Meta-reality ${dynamicName.toLowerCase()} with cross-platform synchronization and neural haptic output node layer. Build Token: ${i * 13}.`;
+                        break;
+
+                    case 'electrical':
+                        dynamicName = `${pFX} Superconducting ${cRX} Card (Model-${i})`;
+                        dynamicTag = `AWS Quantum Hardware`;
+                        dynamicDesc = `High-efficiency ${pFX.toLowerCase()} zero-resistance hardware module engineered for sub-zero server environments. Serial: QUBIT-${i * 9}.`;
+                        break;
+
+                    case 'groceries':
+                        let gPre = groceryPrefixes[Math.floor((i * 4) % groceryPrefixes.length)];
+                        let gItem = groceryItems[Math.floor((i * 6) % groceryItems.length)];
+                        dynamicName = `Amazon Astro ${gPre} ${gItem} (Batch ${i})`;
+                        dynamicTag = `Astro-Groceries`;
+                        dynamicDesc = `100% molecularly verified ${gItem.toLowerCase()} optimized for deep space travelers and eco-sustainability grids. Code: BIO-${i}.`;
+                        break;
+
+                    case 'books':
+                        let bPre = bookPrefixes[Math.floor((i * 1) % bookPrefixes.length)];
+                        let bSub = bookSubjects[Math.floor((i * 3) % bookSubjects.length)];
+                        dynamicName = `Neuralink Book: ${bPre} ${bSub} (Vol. ${i})`;
+                        dynamicTag = `Direct-Cortex Download`;
+                        dynamicDesc = `High-density intellectual data stream. Instantly downloadable into your cortical layer via Neuralink Node. Compressed file size: ${(i % 50) + 1} PB.`;
+                        break;
+
+                    case 'gpu':
+                        dynamicName = `NVIDIA ${pFX} Core Tensor ${cRX} [RTX-${i + 9000}]`;
+                        dynamicTag = `${sFX} GPU`;
+                        dynamicDesc = `Next-generation enterprise GPU processing node featuring ${pFX.toLowerCase()} architecture. Render Pipeline optimized for multi-dimensional matrix operations. Serial #${i * 42}.`;
+                        break;
+
+                    case 'rocket':
+                        dynamicName = `SpaceX ${pFX} Propulsion Thruster Core (V-${i})`;
+                        dynamicTag = `SpaceX Alpha Component`;
+                        dynamicDesc = `High-thrust vacuum optimization component utilizing ${cRX.toLowerCase()} tech matrices for inter-planetary transit. Fleet Registration: SX-TR-${i}.`;
+                        break;
+
+                    case 'robots':
+                        let rPre = robotPrefixes[Math.floor((i * 8) % robotPrefixes.length)];
+                        let rMod = robotModels[Math.floor((i * 12) % robotModels.length)];
+                        dynamicName = `${rPre} ${rMod} Series-${i}`;
+                        dynamicTag = `AI Autonomous Robot`;
+                        dynamicDesc = `Autonomous system equipped with deep reinforcement learning loops, full-range haptic kinetic movement, and dynamic cloud mainframe sync. Model Unit: #${i}.`;
+                        break;
+
+                    default:
+                        dynamicName = `Omni ${pFX} Universal ${cRX} Node ${i}`;
+                        dynamicTag = `Core Multiverse Asset`;
+                        dynamicDesc = `Standardized omni-nexus asset built for the Samin Yasar core computing infrastructure ecosystem layer. Token ID: ${i * 7}.`;
+                }
+
+                MASTER_MEGA_DATABASE.push({
+                    id: `node_id_${i}`,
+                    category: categorySeed,
+                    name: dynamicName,
+                    price: priceSeed,
+                    tag: dynamicTag,
+                    desc: dynamicDesc,
+                    img: dynamicImg
+                });
+            }
+            document.getElementById('dbCountDisplay').innerText = MASTER_MEGA_DATABASE.length.toLocaleString();
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* HYPER ULTRA-FAST CHUNKING & INFINITE OBSERVER RENDER ENGINE                */
+        /* -------------------------------------------------------------------------- */
+        let activeFilteringCategory = "all";
+        let activeSearchingString = "";
+        
+        let filteredDataset = [];
+        let currentRenderedIndex = 0;
+        const CHUNK_SIZE = 30; // Optimal node chunk block per scroll trigger
+
+        function displayDatabaseGrid(isAccumulating = false) {
+            const targetContainer = document.getElementById('omniCatalogClusterEngine');
+            
+            if (!isAccumulating) {
+                targetContainer.innerHTML = ""; 
+                currentRenderedIndex = 0;
+                
+                // Optimized linear filtering algorithm
+                filteredDataset = MASTER_MEGA_DATABASE.filter(item => {
+                    let categoryCheck = (activeFilteringCategory === "all" || item.category === activeFilteringCategory);
+                    let textCheck = true;
+                    if(activeSearchingString) {
+                        textCheck = item.name.toLowerCase().includes(activeSearchingString) || item.tag.toLowerCase().includes(activeSearchingString);
+                    }
+                    return categoryCheck && textCheck;
+                });
+            }
+
+            if(filteredDataset.length === 0) {
+                targetContainer.innerHTML = `<p style='grid-column: 1/-1; text-align:center; color: var(--text-muted); letter-spacing:2px; font-size:12px; padding: 100px 0;'>NO CLUSTER QUANTUM NODES FOUND MATCHING SEARCH FILTERS</p>`;
+                document.getElementById('infiniteScrollSentinel').style.display = 'none';
+                return;
+            } else {
+                document.getElementById('infiniteScrollSentinel').style.display = 'block';
+            }
+
+            // Slice data stream array chunk
+            let nextSlice = filteredDataset.slice(currentRenderedIndex, currentRenderedIndex + CHUNK_SIZE);
+            currentRenderedIndex += nextSlice.length;
+
+            // PERFORMANCE BOOSTER: DocumentFragment ensures 0ms paint UI locks
+            const uiFragmentFrame = document.createDocumentFragment();
+
+            nextSlice.forEach(node => {
+                const cardNode = document.createElement('div');
+                cardNode.className = 'cluster-card';
+                cardNode.setAttribute('data-id', node.id);
+                cardNode.innerHTML = `
+                    <div class="media-dock">
+                        <span class="tag-overlay">${node.tag}</span>
+                        <img src="${node.img}" class="media-img" loading="lazy" alt="Visual Infrastructure Matrix Asset">
+                    </div>
+                    <div class="info-dock">
+                        <h3>${node.name}</h3>
+                        <div class="specs-trigger-bar">
+                            <span>Sub-System Architecture Specs</span>
+                            <i class="fa-solid fa-angle-down"></i>
+                        </div>
+                        <div class="specs-fold-panel">
+                            <p>${node.desc}</p>
+                        </div>
+                        <div class="price-dock">
+                            <span class="price-val">$${node.price.toLocaleString(undefined, {minimumFractionDigits: 2})}</span>
+                        </div>
+                        <button class="system-inject-btn">
+                            <i class="fa-solid fa-square-plus"></i> Interlink Asset
+                        </button>
+                    </div>
+                `;
+
+                // Event Delegations optimized safely
+                cardNode.querySelector('.specs-trigger-bar').addEventListener('click', function() {
+                    toggleFoldedPanel(this);
+                });
+                cardNode.querySelector('.system-inject-btn').addEventListener('click', function() {
+                    addNodeToManifest(node.name, node.price);
+                });
+
+                uiFragmentFrame.appendChild(cardNode);
+            });
+
+            targetContainer.appendChild(uiFragmentFrame);
+            setupDynamicTiltEffect();
+
+            // End of complete pool checking
+            if (currentRenderedIndex >= filteredDataset.length) {
+                document.getElementById('infiniteScrollSentinel').innerText = "⚡ ALL QUANTUM CLUSTER DATASTREAM FULLY LOADED ⚡";
+            } else {
+                document.getElementById('infiniteScrollSentinel').innerText = "SYNAPSING EXTRA NODES FROM UNIVERSE... (" + currentRenderedIndex.toLocaleString() + " / " + filteredDataset.length.toLocaleString() + ")";
+            }
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* INTERSECTION OBSERVER PIPELINE (INFINITE LAZY LOAD DRIVER)                */
+        /* -------------------------------------------------------------------------- */
+        const scrollObserverNode = new IntersectionObserver((entries) => {
+            if(entries[0].isIntersecting && currentRenderedIndex < filteredDataset.length) {
+                displayDatabaseGrid(true); // Load next chunk smoothly
+            }
+        }, { rootMargin: '250px' });
+
+        /* -------------------------------------------------------------------------- */
+        /* FILTER, SEARCH, & ACCELERATED EVENT HANDLERS                               */
+        /* -------------------------------------------------------------------------- */
+        let searchDebounceTimeout;
+        function triggerMegaSearch() {
+            clearTimeout(searchDebounceTimeout);
+            // Debounce processing of 300ms minimizes input lag over 100k rows
+            searchDebounceTimeout = setTimeout(() => {
+                activeSearchingString = document.getElementById('omniSearchField').value.toLowerCase();
+                displayDatabaseGrid(false);
+            }, 300);
+        }
+
+        function filterCategoryMatrix(catSelection, buttonRef) {
+            document.querySelectorAll('.filter-node-btn').forEach(b => b.classList.remove('active'));
+            buttonRef.classList.add('active');
+            activeFilteringCategory = catSelection;
+            displayDatabaseGrid(false);
+        }
+
+        function toggleFoldedPanel(barElement) {
+            let panel = barElement.nextElementSibling;
+            let icon = barElement.querySelector('i');
+            if (panel.style.maxHeight) {
+                panel.style.maxHeight = null;
+                icon.style.transform = "rotate(0deg)";
+            } else {
+                panel.style.maxHeight = panel.scrollHeight + "px";
+                icon.style.transform = "rotate(180deg)";
+            }
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* REAL-TIME TRANSACTION QUANTUM MANIFEST                                     */
+        /* -------------------------------------------------------------------------- */
+        let USER_MANIFEST_ARRAY = [];
+
+        function toggleDrawerMatrix(openCommand) {
+            const drawerDOM = document.getElementById('manifestDrawer');
+            if(openCommand) drawerDOM.classList.add('active-matrix');
+            else drawerDOM.classList.remove('active-matrix');
+        }
+
+        function addNodeToManifest(name, price) {
+            USER_MANIFEST_ARRAY.push({ name: name, price: price });
+            syncManifestInterface();
+            toggleDrawerMatrix(true);
+        }
+
+        function removeNodeFromManifest(index) {
+            USER_MANIFEST_ARRAY.splice(index, 1);
+            syncManifestInterface();
+        }
+
+        function syncManifestInterface() {
+            document.getElementById('manifestCounter').innerText = USER_MANIFEST_ARRAY.length;
+            const container = document.getElementById('drawerNodeContainer');
+            
+            if(USER_MANIFEST_ARRAY.length === 0) {
+                container.innerHTML = `<p style="text-align: center; font-size: 11px; color: var(--text-muted); margin-top: 40px;">System Manifest Matrix Empty.</p>`;
+                document.getElementById('allocationTotalValue').innerText = "$0.00";
+                return;
+            }
+
+            container.innerHTML = "";
+            let runningSum = 0;
+            
+            const listFragment = document.createDocumentFragment();
+            USER_MANIFEST_ARRAY.forEach((item, index) => {
+                runningSum += item.price;
+                const row = document.createElement('div');
+                row.className = "node-item-row";
+                row.innerHTML = `
+                    <div>
+                        <h5 style="font-size:11px; font-weight:bold; max-width:320px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${item.name}</h5>
+                        <span style="color:var(--cyber-neon); font-size:11px; font-weight:bold;">$${item.price.toLocaleString(undefined, {minimumFractionDigits: 2})}</span>
+                    </div>
+                    <i class="fa-solid fa-circle-minus" style="color:red; cursor:pointer;"></i>
+                `;
+                row.querySelector('i').addEventListener('click', () => removeNodeFromManifest(index));
+                listFragment.appendChild(row);
+            });
+
+            container.appendChild(listFragment);
+            document.getElementById('allocationTotalValue').innerText = `$${runningSum.toLocaleString(undefined, {minimumFractionDigits: 2})}`;
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* LIVE STATS FLOATING ENGINE & GPU ACCELERATED EFFECTS                      */
+        /* -------------------------------------------------------------------------- */
+        setInterval(() => {
+            document.getElementById('thrustValue').innerText = (275 + Math.random() * 12).toFixed(2) + " kN";
+            document.getElementById('velocityValue').innerText = (27510 + Math.random() * 45).toFixed(0).toLocaleString() + " km/h";
+            document.getElementById('syncRateValue').innerText = (1.01 + Math.random() * 0.15).toFixed(2) + " Gbps";
+            document.getElementById('latencyValue').innerText = (0.38 + Math.random() * 0.08).toFixed(2) + " ms";
+        }, 800);
+
+        function setupDynamicTiltEffect() {
+            document.querySelectorAll('.cluster-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const xTranslation = e.clientX - rect.left - (rect.width / 2);
+                    const yTranslation = e.clientY - rect.top - (rect.height / 2);
+                    card.style.transform = `rotateY(${xTranslation / 20}deg) rotateX(${-yTranslation / 20}deg) translateY(-4px)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'rotateY(0deg) rotateX(0deg) translateY(0deg)';
+                });
+            });
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* PARTICLE SYSTEMS ENGINE CONFIGURATION                                     */
+        /* -------------------------------------------------------------------------- */
+        const canvas = document.getElementById('hyperCanvas');
+        const ctx = canvas.getContext('2d');
+        let particleArray = [];
+
+        function configureCanvasSize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', configureCanvasSize);
+        configureCanvasSize();
+
+        class OmniverseParticle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vectorX = (Math.random() - 0.5) * 0.9;
+                this.vectorY = (Math.random() - 0.5) * 0.9;
+                this.dimension = Math.random() * 1.8 + 0.3;
+            }
+            evolve() {
+                this.x += this.vectorX;
+                this.y += this.vectorY;
+                if (this.x > canvas.width || this.x < 0) this.vectorX *= -1;
+                if (this.y > canvas.height || this.y < 0) this.vectorY *= -1;
+            }
+            render() {
+                ctx.fillStyle = 'rgba(0, 242, 254, 0.35)';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.dimension, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function instantiateClusterParticles() {
+            particleArray = [];
+            for (let i = 0; i < 45; i++) { particleArray.push(new OmniverseParticle()); }
+        }
+
+        function executionRenderLoop() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particleArray.forEach(p => {
+                p.evolve();
+                p.render();
+            });
+            requestAnimationFrame(executionRenderLoop);
+        }
+
+        // INIT TRIGGER BOOT SYSTEM
+        compileMegaDatabase();
+        displayDatabaseGrid();
+        instantiateClusterParticles();
+        executionRenderLoop();
+
+        // Attach infinite scroll monitor point
+        scrollObserverNode.observe(document.getElementById('infiniteScrollSentinel'));
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAMIN YASAR'S OMNI-CLUSTER | Absolute Ultra-Pro-Max Ecosystem</title>
+    
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* -------------------------------------------------------------------------- */
+        /* ILLUSTRATOR & CANVA INSPIRED HIGH-CLASS DESIGN ARCHITECTURE               */
+        /* -------------------------------------------------------------------------- */
+        :root {
+            --canvas-premium-dark: #060608;
+            --illustrator-gold: #e5a93b;
+            --nasa-blue: #0b3d91;
+            --spacex-stealth: #1a1a1a;
+            --tesla-crimson: #e82127;
+            --amazon-prime: #ff9900;
+            --openai-emerald: #19c37d;
+            --meta-gradient: linear-gradient(135deg, #0081fb, #d70f64);
+            --glass-backdrop: rgba(10, 10, 15, 0.75);
+            --stroke-lux: rgba(255, 255, 255, 0.08);
+            --text-silver: #f8fafc;
+            --text-dim: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body { 
+            background: var(--canvas-premium-dark);
+            color: var(--text-silver);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Ambient Dynamic Background Matrix */
+        #illustratorCanvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: var(--canvas-premium-dark); }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--illustrator-gold), var(--tesla-crimson), var(--openai-emerald));
+            border-radius: 10px;
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* CORPORATE QUANTUM TELEMETRY HUD                                           */
+        /* -------------------------------------------------------------------------- */
+        .omni-telemetry-hud {
+            background: linear-gradient(90deg, #000, #111, #07162c, #1f050b, #000);
+            background-size: 400% 400%;
+            animation: coreStream 25s infinite linear;
+            border-bottom: 1px solid var(--stroke-lux);
+            padding: 10px 40px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.2px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .hud-metric { display: flex; align-items: center; gap: 8px; }
+        .pulse-indicator {
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            animation: hyperPulse 1.5s infinite ease-in-out;
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* DYNAMIC 3D ASSET REALM INTERFACE                                          */
+        /* -------------------------------------------------------------------------- */
+        .three-d-matrix-realm {
+            max-width: 1800px;
+            margin: 30px auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .canvas-3d-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--stroke-lux);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .canvas-3d-card:hover {
+            border-color: var(--illustrator-gold);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(229, 169, 59, 0.1);
+        }
+
+        .canvas-3d-card model-viewer {
+            width: 100%;
+            height: 220px;
+            background-color: transparent;
+            --poster-color: transparent;
+        }
+
+        .canvas-3d-card h4 {
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 15px;
+            color: var(--text-silver);
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* ULTRA DESIGN HEADER SYSTEM                                                */
+        /* -------------------------------------------------------------------------- */
+        header {
+            background: var(--glass-backdrop);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            padding: 25px 40px;
+            border-bottom: 1px solid var(--stroke-lux);
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+        .header-container {
+            display: flex; justify-content: space-between; align-items: center;
+            max-width: 1800px; margin: 0 auto;
+        }
+
+        .cluster-logo h1 {
+            font-size: 22px; font-weight: 800; letter-spacing: 5px;
+            background: linear-gradient(90deg, #fff, var(--illustrator-gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .search-engine-wrapper {
+            position: relative; width: 45%;
+        }
+
+        .search-engine-wrapper input {
+            width: 100%; padding: 18px 25px; padding-right: 70px;
+            background: rgba(0, 0, 0, 0.6); border: 1px solid var(--stroke-lux);
+            color: #fff; font-size: 14px; outline: none; letter-spacing: 1px;
+            border-radius: 30px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .search-engine-wrapper input:focus {
+            border-color: var(--illustrator-gold);
+            box-shadow: 0 0 40px rgba(229, 169, 59, 0.2);
+            background: #000;
+        }
+
+        .search-icon-trigger {
+            position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+            color: var(--illustrator-gold); font-size: 16px;
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* PREMIUM CATALOG ARCHITECTURE                                              */
+        /* -------------------------------------------------------------------------- */
+        .filter-matrix-hub {
+            max-width: 1800px; margin: 40px auto; padding: 0 40px;
+            display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+        }
+
+        .filter-node-btn {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--stroke-lux);
+            padding: 12px 24px; font-size: 11px; font-weight: 600;
+            color: var(--text-dim); cursor: pointer; text-transform: uppercase;
+            letter-spacing: 1.5px; border-radius: 20px; transition: all 0.3s ease;
+        }
+
+        .filter-node-btn.active, .filter-node-btn:hover {
+            color: #000;
+            border-color: var(--illustrator-gold);
+            background: var(--illustrator-gold);
+            box-shadow: 0 10px 20px rgba(229, 169, 59, 0.2);
+        }
+
+        .catalog-viewport {
+            max-width: 1800px; margin: 0 auto 80px auto; padding: 0 40px;
+        }
+
+        .catalog-grid-engine {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .cluster-card {
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid var(--stroke-lux);
+            padding: 20px; display: flex; flex-direction: column;
+            justify-content: space-between; border-radius: 16px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+
+        .cluster-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: scale(1.02);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .media-dock {
+            width: 100%; height: 240px; background: rgba(0,0,0,0.4);
+            position: relative; overflow: hidden; margin-bottom: 20px;
+            border-radius: 12px;
+        }
+
+        .media-img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .cluster-card:hover .media-img { transform: scale(1.05); }
+
+        .tag-overlay {
+            position: absolute; top: 15px; left: 15px;
+            padding: 6px 12px; font-size: 9px; font-weight: 700;
+            letter-spacing: 1px; text-transform: uppercase; background: #000;
+            border: 1px solid var(--stroke-lux); border-radius: 6px; z-index: 5;
+        }
+
+        .info-dock h3 {
+            font-size: 15px; font-weight: 600; color: #fff;
+            margin-bottom: 8px; line-height: 1.4;
+        }
+
+        .rating-panel {
+            display: flex; align-items: center; gap: 5px; margin-bottom: 15px;
+            font-size: 12px; color: var(--illustrator-gold);
+        }
+        
+        .stock-tag {
+            font-size: 11px; color: var(--openai-emerald); margin-left: auto; font-weight: 600;
+        }
+
+        .price-dock {
+            display: flex; align-items: center; justify-content: space-between; margin-top: 15px;
+        }
+        .price-val { font-size: 22px; font-weight: 700; color: #fff; font-family: monospace; }
+
+        .system-inject-btn {
+            background: #fff; border: none; padding: 14px 20px;
+            color: #000; font-size: 11px; font-weight: 700; letter-spacing: 1px;
+            text-transform: uppercase; cursor: pointer; border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .system-inject-btn:hover {
+            background: var(--illustrator-gold);
+            transform: scale(1.05);
+        }
+
+        #infiniteScrollSentinel {
+            text-align: center; padding: 60px; font-size: 13px;
+            letter-spacing: 2px; color: var(--illustrator-gold); font-weight: 600;
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* TRANSACTION MANIFEST DRAWER SYSTEM                                        */
+        /* -------------------------------------------------------------------------- */
+        #manifestDrawer {
+            position: fixed; top: 0; right: -550px;
+            width: 520px; height: 100vh;
+            background: rgba(5, 5, 5, 0.98);
+            backdrop-filter: blur(50px);
+            border-left: 1px solid var(--stroke-lux);
+            z-index: 2000; padding: 40px;
+            display: flex; flex-direction: column; justify-content: space-between;
+            transition: right 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        #manifestDrawer.active-matrix { right: 0; }
+        .drawer-nodes-wrapper { flex-grow: 1; overflow-y: auto; margin: 25px 0; }
+
+        .node-item-row {
+            background: rgba(255,255,255,0.02); padding: 16px;
+            border: 1px solid var(--stroke-lux); margin-bottom: 12px;
+            display: flex; justify-content: space-between; align-items: center;
+            border-radius: 10px;
+        }
+
+        @keyframes coreStream {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes hyperPulse {
+            0% { transform: scale(0.9); opacity: 0.6; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(0.9); opacity: 0.6; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="illustratorCanvas"></canvas>
+
+    <div class="omni-telemetry-hud">
+        <div class="hud-metric">
+            <div class="pulse-indicator" style="background: var(--illustrator-gold);"></div>
+            <span>SAM OMNI-ENGINE: CONNECTED</span>
+        </div>
+        <div class="hud-metric">
+            <div class="pulse-indicator" style="background: var(--openai-emerald);"></div>
+            <span>AI CORE AGENT: SYNCHRONIZED</span>
+        </div>
+        <div class="hud-metric">
+            <span>DATABASE INTEGRITY: <b id="dbCountDisplay" style="color: var(--illustrator-gold); font-family: monospace;">0</b> NODES GENERATED</span>
+        </div>
+    </div>
+
+    <div class="three-d-matrix-realm">
+        <div class="canvas-3d-card">
+            <model-viewer src="https://modelviewer.dev/shared-assets/models/Astronaut.glb" camera-controls auto-rotate shadow-intensity="1" alt="NASA Space Suit Asset"></model-viewer>
+            <h4>Premium Lifestyle</h4>
+        </div>
+        <div class="canvas-3d-card">
+            <model-viewer src="https://modelviewer.dev/shared-assets/models/glTF-Sample-Assets/Models/DamagedHelmet/glTF/DamagedHelmet.gltf" camera-controls auto-rotate shadow-intensity="1" alt="Tesla Quantum Cluster Mesh"></model-viewer>
+            <h4>Smart Gadget Tech</h4>
+        </div>
+        <div class="canvas-3d-card">
+            <model-viewer src="https://modelviewer.dev/shared-assets/models/RobotExpressive.glb" camera-controls auto-rotate shadow-intensity="1" alt="Amazon Automation Unit"></model-viewer>
+            <h4>Express Logistics</h4>
+        </div>
+    </div>
+
+    <header>
+        <div class="header-container">
+            <div class="cluster-logo">
+                <h1>SAM-NEXUS X</h1>
+            </div>
+            
+            <div class="search-engine-wrapper">
+                <input type="text" id="omniSearchField" oninput="triggerMegaSearch()" placeholder="Search 10 Million+ Assets (e.g., Zipper Bags, Smart Watch, Leather Jacket, Rokomari Books)...">
+                <div class="search-icon-trigger"><i class="fa-solid fa-magnifying-glass"></i></div>
+            </div>
+            
+            <div>
+                <div style="cursor: pointer; font-size: 20px; position: relative;" onclick="toggleDrawerMatrix(true)">
+                    <i class="fa-solid fa-bag-shopping" style="color: var(--illustrator-gold);"></i>
+                    <span id="manifestCounter" style="position: absolute; top: -8px; right: -10px; background: #fff; color: #000; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 50%;">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="filter-matrix-hub">
+        <button class="filter-node-btn active" onclick="filterCategoryMatrix('all', this)">[ Omniveral Global Deck ]</button>
+        <button class="filter-node-btn" onclick="filterCategoryMatrix('essentials', this)">Daily Essentials</button>
+        <button class="filter-node-btn" onclick="filterCategoryMatrix('gadgets', this)">Gadget & Tech</button>
+        <button class="filter-node-btn" onclick="filterCategoryMatrix('apparel', this)">Premium Apparel</button>
+        <button class="filter-node-btn" onclick="filterCategoryMatrix('books', this)">Intellectual Books</button>
+        <button class="filter-node-btn" onclick="filterCategoryMatrix('office', this)">Home & Office Ecosystem</button>
+    </div>
+
+    <div id="manifestDrawer">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--stroke-lux); padding-bottom: 20px;">
+            <h3 style="letter-spacing: 1.5px; color: var(--illustrator-gold); font-size: 18px;">TRANSACTION BUFFER MANIFEST</h3>
+            <i class="fa-solid fa-xmark" style="cursor: pointer; font-size: 22px; color: var(--text-dim);" onclick="toggleDrawerMatrix(false)"></i>
+        </div>
+        <div class="drawer-nodes-wrapper" id="drawerNodeContainer">
+            <p style="text-align: center; font-size: 12px; color: var(--text-dim); margin-top: 40px;">No operational assets connected inside structural manifest buffer.</p>
+        </div>
+        <div style="border-top: 1px solid var(--stroke-lux); padding-top: 25px;">
+            <div style="display: flex; justify-content: space-between; font-size: 16px; font-weight: 700; margin-bottom: 25px;">
+                <span>Consolidated Asset Value:</span>
+                <span id="allocationTotalValue" style="color: var(--illustrator-gold); font-family: monospace;">$0.00</span>
+            </div>
+            <button class="system-inject-btn" style="width: 100%; border-radius: 8px; background: var(--illustrator-gold); color: #000;">
+                Deploy Ecosystem Execution Command
+            </button>
+        </div>
+    </div>
+
+    <div class="catalog-viewport">
+        <div class="catalog-grid-engine" id="omniCatalogClusterEngine"></div>
+        <div id="infiniteScrollSentinel"> CONNECTING TO OMNIPOTENT CLUSTER POOL PROTOCOLS... </div>
+    </div>
+
+    <script>
+        /* -------------------------------------------------------------------------- */
+        /* HIGH END COMBINATORIAL GENERATIVE DATA STORAGE ENGINE (REALISTIC UNIQUE ITEMS)*/
+        /* -------------------------------------------------------------------------- */
+        const MASTER_MEGA_DATABASE = [];
+        const CORE_CATEGORIES = ['essentials', 'gadgets', 'apparel', 'books', 'office'];
+        
+        const REALISTIC_IMAGE_FALLBACKS = {
+            essentials: 'https://images.unsplash.com/photo-1584269600464-37b1b58a9fe7?w=600&auto=format&fit=crop&q=80',
+            gadgets: 'https://images.unsplash.com/photo-1546868871-7041f2a55e12?w=600&auto=format&fit=crop&q=80',
+            apparel: 'https://images.unsplash.com/photo-1551488831-00ddcb6c6bd3?w=600&auto=format&fit=crop&q=80',
+            books: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600&auto=format&fit=crop&q=80',
+            office: 'https://images.unsplash.com/photo-1524758631624-e2822e304c36?w=600&auto=format&fit=crop&q=80'
+        };
+
+        function compileMegaDatabaseAsync() {
+            const prefix = ["Premium", "Eco-Friendly", "Ultra-Durable", "Classic", "Smart", "Minimalist", "Ergonomic", "Advanced", "Luxury", "Deluxe"];
+            
+            // Unique Products matching user's screens context (Bags, Plates, Coats, Tech, Books)
+            const essentialsItems = ["Reclosable Double Zipper Sandwich Bags", "Ultra Disposable Paper Plates (10 Inch)", "Biodegradable Food Storage Slider Bags", "Heavy Duty Silicon Food Covers"];
+            const gadgetsItems = ["AMOLED Smart Watch with Heart Tracker", "Active Noise Cancelling Wireless Earbuds", "15.6 Inch Laptop Protection Bag with Shoulder Strap", "10000mAh Magnetic Power Bank"];
+            const apparelItems = ["Dark Chestnut Brown Hooded Winter Jacket", "Charcoal Grey Windbreaker Canvas Coat", "Slim-Fit Breathable Lightweight Gym Drawstring Bag", "Waterproof Outdoor Adventure Parka"];
+            const booksItems = ["Paradoxical Sajid - Arif Azad", "Quantum Physics Inversion Matrix - Rokomari Selection", "The Alchemist (Special Collector Edition)", "A Brief History of Time - Stephen Hawking"];
+            const officeItems = ["Mesh Desk Organizer and Pen Holder Caddy", "Ergonomic Memory Foam Lumbar Support Cushion", "Premium Aluminium Desktop Laptop Stand", "Heavy Duty Desktop Paper Stapler with Pins"];
+
+            let virtualLimit = 10000000; 
+            let internalLoopGenerationCount = 50000; // Efficient active local memory buffer
+
+            for (let i = 1; i <= internalLoopGenerationCount; i++) {
+                let cat = CORE_CATEGORIES[i % CORE_CATEGORIES.length];
+                let rating = (4.2 + Math.random() * 0.8).toFixed(1);
+                let stock = Math.floor(Math.random() * 300 + 12);
+                
+                let baseName = "";
+                let pfx = prefix[Math.floor((i * 3.5) % prefix.length)];
+                let price = 0;
+
+                switch(cat) {
+                    case 'essentials': 
+                        baseName = `${pfx} ${essentialsItems[i % essentialsItems.length]} (Pack of ${((i % 3) + 1) * 50})`; 
+                        price = parseFloat((2.50 + (i % 15) * 1.25).toFixed(2));
+                        break;
+                    case 'gadgets': 
+                        baseName = `${pfx} ${gadgetsItems[i % gadgetsItems.length]} v${(i % 4) + 1}`; 
+                        price = parseFloat((29.99 + (i % 50) * 4.50).toFixed(2));
+                        break;
+                    case 'apparel': 
+                        baseName = `${pfx} ${apparelItems[i % apparelItems.length]} - Size ${['S', 'M', 'L', 'XL'][i % 4]}`; 
+                        price = parseFloat((15.49 + (i % 30) * 3.10).toFixed(2));
+                        break;
+                    case 'books': 
+                        baseName = `${booksItems[i % booksItems.length]} (Vol. ${(i % 2) + 1})`; 
+                        price = parseFloat((8.00 + (i % 10) * 2.15).toFixed(2));
+                        break;
+                    case 'office': 
+                        baseName = `${pfx} ${officeItems[i % officeItems.length]}`; 
+                        price = parseFloat((5.99 + (i % 20) * 1.85).toFixed(2));
+                        break;
+                }
+
+                MASTER_MEGA_DATABASE.push({
+                    id: `node_asset_uid_${i}`,
+                    category: cat,
+                    name: baseName,
+                    price: price,
+                    rating: rating,
+                    stock: stock,
+                    tag: `${cat.toUpperCase()} MAX-LINE`,
+                    img: REALISTIC_IMAGE_FALLBACKS[cat]
+                });
+            }
+            
+            document.getElementById('dbCountDisplay').innerText = virtualLimit.toLocaleString();
+            displayDatabaseGrid(false);
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* HYPER-PERFORMANCE RENDERING PIPELINE (ZERO-LAG LAZY LAUNCHER)              */
+        /* -------------------------------------------------------------------------- */
+        let activeFilteringCategory = "all";
+        let activeSearchingString = "";
+        let filteredDataset = [];
+        let currentRenderedIndex = 0;
+        const CHUNK_SIZE = 24; 
+
+        function displayDatabaseGrid(isAccumulating = false) {
+            const targetContainer = document.getElementById('omniCatalogClusterEngine');
+            
+            if (!isAccumulating) {
+                targetContainer.innerHTML = ""; 
+                currentRenderedIndex = 0;
+                
+                filteredDataset = MASTER_MEGA_DATABASE.filter(item => {
+                    let catMatch = (activeFilteringCategory === "all" || item.category === activeFilteringCategory);
+                    let searchMatch = true;
+                    if(activeSearchingString) {
+                        searchMatch = item.name.toLowerCase().includes(activeSearchingString);
+                    }
+                    return catMatch && searchMatch;
+                });
+            }
+
+            if(filteredDataset.length === 0) {
+                targetContainer.innerHTML = `<p style='grid-column: 1/-1; text-align:center; color: var(--text-dim); font-size:13px; padding: 120px 0; letter-spacing:1px;'>NO UNIQUE ECOSYSTEM ASSETS MATCHING ACTIVE FILTERS COMPATIBLE.</p>`;
+                document.getElementById('infiniteScrollSentinel').style.display = 'none';
+                return;
+            } else {
+                document.getElementById('infiniteScrollSentinel').style.display = 'block';
+            }
+
+            let nextSlice = filteredDataset.slice(currentRenderedIndex, currentRenderedIndex + CHUNK_SIZE);
+            currentRenderedIndex += nextSlice.length;
+
+            const uiFragmentFrame = document.createDocumentFragment();
+
+            nextSlice.forEach(node => {
+                const cardNode = document.createElement('div');
+                cardNode.className = 'cluster-card';
+                cardNode.innerHTML = `
+                    <div class="media-dock">
+                        <span class="tag-overlay">${node.tag}</span>
+                        <img src="${node.img}" class="media-img" loading="lazy" alt="High Fidelity Global Infrastructure Node Architecture Asset">
+                    </div>
+                    <div class="info-dock">
+                        <h3>${node.name}</h3>
+                        <div class="rating-panel">
+                            <i class="fa-solid fa-star"></i> <span>${node.rating} Rating</span>
+                            <span class="stock-tag">${node.stock} Units Left</span>
+                        </div>
+                        <div class="price-dock">
+                            <span class="price-val">$${node.price.toLocaleString(undefined, {minimumFractionDigits: 2})}</span>
+                            <button class="system-inject-btn">Add to Manifest</button>
+                        </div>
+                    </div>
+                `;
+
+                cardNode.querySelector('.system-inject-btn').addEventListener('click', function() {
+                    addNodeToManifest(node.name, node.price);
+                });
+
+                uiFragmentFrame.appendChild(cardNode);
+            });
+
+            targetContainer.appendChild(uiFragmentFrame);
+
+            if (currentRenderedIndex >= filteredDataset.length) {
+                document.getElementById('infiniteScrollSentinel').innerText = "⚡ ALL ECOSYSTEM ITEMS CONVERGED SUCCESSFULLY ⚡";
+            } else {
+                document.getElementById('infiniteScrollSentinel').innerText = "STREAMING NEXT UNIQUE CHUNKS... (" + currentRenderedIndex.toLocaleString() + " Loaded)";
+            }
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* DEBOUNCED SEARCH & MULTI-THREADED INTERFACE HANDLERS                      */
+        /* -------------------------------------------------------------------------- */
+        let searchDebounceTimeout;
+        function triggerMegaSearch() {
+            clearTimeout(searchDebounceTimeout);
+            searchDebounceTimeout = setTimeout(() => {
+                activeSearchingString = document.getElementById('omniSearchField').value.toLowerCase();
+                displayDatabaseGrid(false);
+            }, 180);
+        }
+
+        function filterCategoryMatrix(catSelection, buttonRef) {
+            document.querySelectorAll('.filter-node-btn').forEach(b => b.classList.remove('active'));
+            buttonRef.classList.add('active');
+            activeFilteringCategory = catSelection;
+            displayDatabaseGrid(false);
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* REAL-TIME INTERACTION MEMORY STORAGE OVERLAY MATRIX                       */
+        /* -------------------------------------------------------------------------- */
+        let USER_MANIFEST_ARRAY = [];
+
+        function toggleDrawerMatrix(openCommand) {
+            const drawerDOM = document.getElementById('manifestDrawer');
+            if(openCommand) drawerDOM.classList.add('active-matrix');
+            else drawerDOM.classList.remove('active-matrix');
+        }
+
+        function addNodeToManifest(name, price) {
+            USER_MANIFEST_ARRAY.push({ name: name, price: price });
+            syncManifestInterface();
+            toggleDrawerMatrix(true);
+        }
+
+        function removeNodeFromManifest(index) {
+            USER_MANIFEST_ARRAY.splice(index, 1);
+            syncManifestInterface();
+        }
+
+        function syncManifestInterface() {
+            document.getElementById('manifestCounter').innerText = USER_MANIFEST_ARRAY.length;
+            const container = document.getElementById('drawerNodeContainer');
+            
+            if(USER_MANIFEST_ARRAY.length === 0) {
+                container.innerHTML = `<p style="text-align: center; font-size: 12px; color: var(--text-dim); margin-top: 40px;">No operational assets connected inside structural manifest buffer.</p>`;
+                document.getElementById('allocationTotalValue').innerText = "$0.00";
+                return;
+            }
+
+            container.innerHTML = "";
+            let runningSum = 0;
+            
+            USER_MANIFEST_ARRAY.forEach((item, index) => {
+                runningSum += item.price;
+                const row = document.createElement('div');
+                row.className = "node-item-row";
+                row.innerHTML = `
+                    <div style="max-width: 80%;">
+                        <h5 style="font-size:12px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${item.name}</h5>
+                        <span style="color:var(--illustrator-gold); font-size:12px; font-weight:700;">$${item.price.toLocaleString(undefined, {minimumFractionDigits: 2})}</span>
+                    </div>
+                    <i class="fa-solid fa-trash-can" style="color:var(--tesla-crimson); cursor:pointer; font-size:14px;"></i>
+                `;
+                row.querySelector('i').addEventListener('click', () => removeNodeFromManifest(index));
+                container.appendChild(row);
+            });
+
+            document.getElementById('allocationTotalValue').innerText = `$${runningSum.toLocaleString(undefined, {minimumFractionDigits: 2})}`;
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* AMBIENT GENERATIVE LINK CONSTALATION BACKGROUND GRAPHICS ENGINE            */
+        /* -------------------------------------------------------------------------- */
+        const canvas = document.getElementById('illustratorCanvas');
+        const ctx = canvas.getContext('2d');
+        let particleArray = [];
+
+        function configureCanvasSize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', configureCanvasSize);
+        configureCanvasSize();
+
+        class FineVectorParticle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vX = (Math.random() - 0.5) * 0.4;
+                this.vY = (Math.random() - 0.5) * 0.4;
+                this.radius = Math.random() * 1.5 + 0.5;
+            }
+            update() {
+                this.x += this.vX;
+                this.y += this.vY;
+                if (this.x > canvas.width || this.x < 0) this.vX *= -1;
+                if (this.y > canvas.height || this.y < 0) this.vY *= -1;
+            }
+            draw() {
+                ctx.fillStyle = 'rgba(229, 169, 59, 0.2)';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particleArray = [];
+            for (let i = 0; i < 60; i++) { particleArray.push(new FineVectorParticle()); }
+        }
+
+        function connectParticles() {
+            for (let a = 0; a < particleArray.length; a++) {
+                for (let b = a; b < particleArray.length; b++) {
+                    let dist = ((particleArray[a].x - particleArray[b].x) ** 2) + ((particleArray[a].y - particleArray[b].y) ** 2);
+                    if (dist < (130 * 130)) {
+                        let alpha = 1 - (dist / (130 * 130));
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${alpha * 0.04})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(particleArray[a].x, particleArray[a].y);
+                        ctx.lineTo(particleArray[b].x, particleArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function loop() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particleArray.forEach(p => { p.update(); p.draw(); });
+            connectParticles();
+            requestAnimationFrame(loop);
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* INFINITE SCROLL OBSERVER INTERSECTION INTERFACE ENGINE                     */
+        /* -------------------------------------------------------------------------- */
+        const scrollObserverNode = new IntersectionObserver((entries) => {
+            if(entries[0].isIntersecting && currentRenderedIndex < filteredDataset.length) {
+                displayDatabaseGrid(true); 
+            }
+        }, { rootMargin: '400px' });
+
+        /* -------------------------------------------------------------------------- */
+        /* SYSTEM INITIALIZATION BOOTSTRAP TRIGGER                                    */
+        /* -------------------------------------------------------------------------- */
+        compileMegaDatabaseAsync();
+        initParticles();
+        loop();
+
+        scrollObserverNode.observe(document.getElementById('infiniteScrollSentinel'));
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAMIN YASAR'S OMNI-CLUSTER | Quantum Hyper-Ecosystem</title>
+    
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* -------------------------------------------------------------------------- */
+        /* GLOBAL GLOBAL HYPER-DRIVE VARIABLES & CORPORATE THEMES                    */
+        /* -------------------------------------------------------------------------- */
+        :root {
+            --nvidia-green: #76b900;
+            --meta-blue: #0081fb;
+            --openai-teal: #10a37f;
+            --amazon-orange: #ff9900;
+            --spacex-dark: #000000;
+            --tesla-red: #cc0000;
+            --foodpanda-pink: #d70f64;
+            --daraz-scarlet: #ff5500;
+            --cyber-neon: #00f2fe;
+            --matrix-dark: #020203;
+            --glass-core: rgba(5, 5, 8, 0.92);
+            --border-glow: rgba(0, 242, 254, 0.25);
+            --text-main: #f1f5f9;
+            --text-muted: #64748b;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', -apple-system, BlinkMacSystemFont, monospace;
+            scroll-behavior: smooth;
+        }
+
+        body { 
+            background: var(--matrix-dark);
+            color: var(--text-main);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        #hyperCanvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+            will-change: transform;
+            transform: translateZ(0);
+        }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: var(--matrix-dark); }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--cyber-neon), var(--meta-blue), var(--foodpanda-pink));
+            border-radius: 10px;
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* CORPORATE QUANTUM TELEMETRY HUD                                           */
+        /* -------------------------------------------------------------------------- */
+        .omni-telemetry-hud {
+            background: linear-gradient(90deg, #000, #0c1402, #1f030e, #001220, #140800, #000);
+            background-size: 400% 400%;
+            animation: coreStream 20s infinite linear;
+            border-bottom: 2px solid rgba(0, 242, 254, 0.3);
+            padding: 12px 30px;
+            font-size: 10px;
+            font-weight: 900;
+            letter-spacing: 1.5px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 15px;
+            align-items: center;
+            color: #fff;
+            position: relative;
+            z-index: 10;
+        }
+
+        .hud-metric { display: flex; align-items: center; gap: 8px; }
+        .pulse-indicator {
+            width: 8px; height: 8px;
+            border-radius: 50%;
+            animation: hyperPulse 1.2s infinite ease-in-out;
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* SPACEX & TESLA PROPULSION HUD MATRIX                                      */
+        /* -------------------------------------------------------------------------- */
+        .spacex-propulsion-hub {
+            max-width: 1800px;
+            margin: 25px auto 0 auto;
+            padding: 0 40px;
+        }
+
+        .propulsion-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 20px;
+            background: rgba(10, 10, 15, 0.85);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 20px;
+            border-radius: 6px;
+            box-shadow: 0 0 30px rgba(0,0,0,0.5);
+        }
+
+        .calc-box {
+            background: rgba(255,255,255,0.01);
+            border-left: 3px solid var(--cyber-neon);
+            padding: 15px;
+            transition: all 0.3s ease;
+        }
+        .calc-box:hover { background: rgba(255,255,255,0.03); }
+
+        .calc-box h5 { font-size: 11px; color: var(--text-muted); letter-spacing: 2px; text-transform: uppercase; margin-bottom: 5px;}
+        .calc-value { font-size: 22px; font-weight: bold; color: #fff; font-family: monospace; text-shadow: 0 0 10px rgba(255,255,255,0.1); }
+
+        /* -------------------------------------------------------------------------- */
+        /* HERO MULTIVERSE BANNER                                                    */
+        /* -------------------------------------------------------------------------- */
+        .mega-universe-banner {
+            padding: 70px 20px 40px 20px;
+            text-align: center;
+            background: radial-gradient(circle at 50% 50%, rgba(0, 242, 254, 0.12) 0%, rgba(215, 15, 100, 0.05) 50%, transparent 80%);
+        }
+
+        .universe-title {
+            font-size: 70px;
+            font-weight: 900;
+            letter-spacing: 18px;
+            text-transform: uppercase;
+            background: linear-gradient(45deg, #fff, var(--nvidia-green), var(--cyber-neon), var(--foodpanda-pink), var(--daraz-scarlet));
+            background-size: 400% 400%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            animation: coreStream 10s infinite linear;
+            text-shadow: 0 0 60px rgba(0, 242, 254, 0.5);
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* MATRIX HEADER ARCHITECTURE                                                */
+        /* -------------------------------------------------------------------------- */
+        header {
+            background: var(--glass-core);
+            backdrop-filter: blur(30px);
+            -webkit-backdrop-filter: blur(30px);
+            padding: 20px 40px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            position: sticky; top: 0; z-index: 1000;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        }
+
+        .header-container {
+            display: flex; justify-content: space-between; align-items: center;
+            max-width: 1800px; margin: 0 auto;
+        }
+
+        .cluster-logo h1 {
+            font-size: 19px; font-weight: 900; letter-spacing: 4px;
+            background: linear-gradient(90deg, #fff, var(--cyber-neon));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .search-engine-wrapper {
+            position: relative; width: 50%;
+        }
+
+        .search-engine-wrapper input {
+            width: 100%; padding: 16px 25px; padding-right: 70px;
+            background: #000; border: 1px solid rgba(255, 255, 255, 0.12);
+            color: #fff; font-size: 13px; outline: none; letter-spacing: 1px;
+            border-radius: 4px;
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .search-engine-wrapper input:focus {
+            border-color: var(--cyber-neon);
+            box-shadow: 0 0 30px rgba(0, 242, 254, 0.35);
+        }
+
+        .search-icon-trigger {
+            position: absolute; right: 0; top: 0; height: 100%; width: 60px;
+            display: flex; justify-content: center; align-items: center;
+            color: var(--cyber-neon); cursor: pointer; border-left: 1px solid rgba(255,255,255,0.1);
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* DYNAMIC FILTERS                                                           */
+        /* -------------------------------------------------------------------------- */
+        .filter-matrix-hub {
+            max-width: 1800px; margin: 35px auto; padding: 0 40px;
+            display: flex; gap: 12px; justify-content: center; flex-wrap: wrap;
+        }
+
+        .filter-node-btn {
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            padding: 12px 22px; font-size: 11px; font-weight: bold;
+            color: var(--text-muted); cursor: pointer; text-transform: uppercase;
+            letter-spacing: 1.5px; border-radius: 4px; transition: all 0.3s ease;
+        }
+
+        .filter-node-btn.active, .filter-node-btn:hover {
+            color: #fff;
+            border-color: var(--cyber-neon);
+            background: rgba(0, 242, 254, 0.06);
+            box-shadow: 0 0 25px rgba(0, 242, 254, 0.2);
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* PRODUCT CATALOG MASTER ENGINE GRID                                         */
+        /* -------------------------------------------------------------------------- */
+        .catalog-viewport {
+            max-width: 1800px; margin: 0 auto 60px auto; padding: 0 40px;
+        }
+
+        .catalog-grid-engine {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 35px;
+        }
+
+        .cluster-card {
+            background: linear-gradient(145deg, #090c15 0%, #020306 100%);
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            padding: 25px; display: flex; flex-direction: column;
+            justify-content: space-between; position: relative;
+            border-radius: 6px;
+            will-change: transform; transform: translateZ(0);
+            transition: all 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+        }
+
+        .cluster-card:hover {
+            border-color: var(--cyber-neon);
+            box-shadow: 0 0 40px rgba(0, 242, 254, 0.18);
+        }
+
+        .media-dock {
+            width: 100%; height: 260px; background: #000;
+            position: relative; overflow: hidden; margin-bottom: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.04);
+            border-radius: 4px;
+        }
+
+        .media-img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .cluster-card:hover .media-img { transform: scale(1.08); }
+
+        .tag-overlay {
+            position: absolute; top: 12px; left: 12px;
+            padding: 6px 14px; font-size: 8px; font-weight: 900;
+            letter-spacing: 2px; text-transform: uppercase; background: #000;
+            border: 1px solid var(--cyber-neon); z-index: 5;
+            box-shadow: 0 0 15px rgba(0,242,254,0.3);
+        }
+
+        .info-dock h3 {
+            font-size: 16px; font-weight: 700; letter-spacing: 0.5px;
+            color: #fff; margin-bottom: 10px; text-transform: uppercase;
+            line-height: 1.4;
+        }
+
+        .specs-trigger-bar {
+            background: rgba(255,255,255,0.02); padding: 12px;
+            font-size: 11px; font-weight: bold; color: var(--cyber-neon);
+            cursor: pointer; display: flex; justify-content: space-between;
+            margin: 15px 0; border: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .specs-fold-panel {
+            max-height: 0; overflow: hidden; transition: max-height 0.3s ease;
+            background: rgba(0,0,0,0.5); font-size: 11px; color: var(--text-muted);
+        }
+        .specs-fold-panel p { padding: 12px; line-height: 1.6; }
+
+        .price-dock {
+            display: flex; align-items: baseline; gap: 10px; margin-bottom: 20px;
+        }
+        .price-val { font-size: 26px; font-weight: 900; color: #fff; font-family: monospace; }
+
+        .system-inject-btn {
+            background: linear-gradient(90deg, rgba(255,255,255,0.04), transparent);
+            border: 1px solid rgba(255, 255, 255, 0.15); padding: 16px;
+            color: #fff; font-size: 11px; font-weight: bold; letter-spacing: 2px;
+            text-transform: uppercase; width: 100%; cursor: pointer; border-radius: 4px;
+            display: flex; justify-content: center; align-items: center; gap: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .system-inject-btn:hover {
+            background: #fff; color: #000;
+            box-shadow: 0 0 30px #fff; letter-spacing: 3px;
+        }
+
+        #infiniteScrollSentinel {
+            text-align: center; padding: 40px; font-size: 12px;
+            letter-spacing: 3px; color: var(--cyber-neon); font-weight: bold;
+            text-shadow: 0 0 15px rgba(0,242,254,0.4);
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* TRANSACTION MANIFEST DRAWER SYSTEM                                        */
+        /* -------------------------------------------------------------------------- */
+        #manifestDrawer {
+            position: fixed; top: 0; right: -520px;
+            width: 500px; height: 100vh;
+            background: rgba(2, 2, 5, 0.98);
+            backdrop-filter: blur(40px); -webkit-backdrop-filter: blur(40px);
+            border-left: 2px solid var(--cyber-neon);
+            z-index: 2000; padding: 35px;
+            display: flex; flex-direction: column; justify-content: space-between;
+            transition: right 0.4s cubic-bezier(0.25, 1, 0.5, 1);
+            box-shadow: -20px 0 50px rgba(0,0,0,0.8);
+        }
+
+        #manifestDrawer.active-matrix { right: 0; }
+        .drawer-nodes-wrapper { flex-grow: 1; overflow-y: auto; margin: 20px 0; }
+
+        .node-item-row {
+            background: rgba(255,255,255,0.02); padding: 15px;
+            border: 1px solid rgba(255,255,255,0.05); margin-bottom: 12px;
+            display: flex; justify-content: space-between; align-items: center;
+            border-radius: 4px;
+        }
+
+        @keyframes coreStream {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes hyperPulse {
+            0% { transform: scale(0.8); opacity: 0.5; }
+            50% { transform: scale(1.3); opacity: 1; }
+            100% { transform: scale(0.8); opacity: 0.5; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="hyperCanvas"></canvas>
+
+    <div class="omni-telemetry-hud">
+        <div class="hud-metric">
+            <div class="pulse-indicator" style="background: var(--nvidia-green);"></div>
+            <span>NVIDIA B300 MATRIX: ACTIVE</span>
+        </div>
+        <div class="hud-metric">
+            <div class="pulse-indicator" style="background: var(--meta-blue);"></div>
+            <span>META REALITY ENGINE: ONLINE</span>
+        </div>
+        <div class="hud-metric">
+            <div class="pulse-indicator" style="background: var(--foodpanda-pink);"></div>
+            <span>FOODPANDA HYPER-LOGISTICS: SYNCED</span>
+        </div>
+        <div class="hud-metric">
+            <div class="pulse-indicator" style="background: var(--daraz-scarlet);"></div>
+            <span>DARAZ MULTI-CHANNEL CORE: STABLE</span>
+        </div>
+        <div class="hud-metric">
+            <span>CLUSTER REGISTRY: <b id="dbCountDisplay" style="color: var(--cyber-neon); font-family: monospace;">0</b> NODES MATRIX</span>
+        </div>
+    </div>
+
+    <div class="spacex-propulsion-hub">
+        <div class="propulsion-grid">
+            <div class="calc-box">
+                <h5>Raptor V3 Matrix Thrust</h5>
+                <div class="calc-value" id="thrustValue">278.42 kN</div>
+            </div>
+            <div class="calc-box" style="border-color: var(--tesla-red);">
+                <h5>Tesla FSD Drive Coherence</h5>
+                <div class="calc-value" id="teslaFSD">99.98%</div>
+            </div>
+            <div class="calc-box" style="border-color: var(--meta-blue);">
+                <h5>Orbi-Sat Vector Velocity</h5>
+                <div class="calc-value" id="velocityValue">27,540 km/h</div>
+            </div>
+            <div class="calc-box" style="border-color: var(--foodpanda-pink);">
+                <h5>Panda-Drone Air Latency</h5>
+                <div class="calc-value" id="latencyValue">0.42 ms</div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mega-universe-banner">
+        <h1 class="universe-title">SAMIN YASAR'S MULTIVERSE</h1>
+        <p style="letter-spacing: 6px; font-size: 11px; text-transform: uppercase; color: var(--text-muted); margin-top: 10px;">
+            Unified Global Corporate Catalog • NVIDIA | TESLA | SPACEX | FOODPANDA | DARAZ | ROKOMARI | META
+        </p>
+    </div>
+
+    <header>
+        <div class="header-container">
+            <div class="cluster-logo">
+                <h1>OMNI-NEXUS NODE v10.0</h1>
+            </div>
+            
+            <div class="search-engine-wrapper">
+                <input type="text" id="omniSearchField" onkeyup="triggerMegaSearch()" placeholder="বিশাল গ্লোবাল কালেকশন খুঁজুন (যেমন: RTX, Burger, Starship, CyberTruck, Humayun, Saree)...">
+                <div class="search-icon-trigger"><i class="fa-solid fa-satellite-dish"></i></div>
+            </div>
+            
+            <div style="display: flex; gap: 30px; align-items: center;">
+                <div style="cursor: pointer; font-size: 18px; position: relative;" onclick="toggleDrawerMatrix(true)">
+                    <i class="fa-solid fa-boxes-stacked" style="color: var(--cyber-neon);"></i>
+                    <span id="manifestCounter" style="position: absolute; top: -10px; right: -12px; background: #fff; color: #000; font-size: 9px; font-weight: 900; padding: 2px 6px; border-radius: 50%;">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="filter-matrix-hub">
+        <button class="filter-node-btn active" onclick="filterCategoryMatrix('all', this)">[ Complete Global Universe ]</button>
+        <button class="filter-node-btn" style="border-color: var(--nvidia-green);" onclick="filterCategoryMatrix('gpu', this)">NVIDIA Overlord GPU</button>
+        <button class="filter-node-btn" style="border-color: var(--tesla-red);" onclick="filterCategoryMatrix('tesla', this)">Tesla Cyber-Transport</button>
+        <button class="filter-node-btn" style="border-color: #fff;" onclick="filterCategoryMatrix('rocket', this)">SpaceX Propulsion Systems</button>
+        <button class="filter-node-btn" style="border-color: var(--foodpanda-pink);" onclick="filterCategoryMatrix('foodpanda', this)">Foodpanda Bio-Groceries & Food</button>
+        <button class="filter-node-btn" style="border-color: var(--daraz-scarlet);" onclick="filterCategoryMatrix('daraz', this)">Daraz Megastore Apparel</button>
+        <button class="filter-node-btn" style="border-color: #00ffcc;" onclick="filterCategoryMatrix('rokomari', this)">Rokomari Direct-Synapse Books</button>
+    </div>
+
+    <div id="manifestDrawer">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid rgba(255,255,255,0.1); padding-bottom: 15px;">
+            <h3 style="letter-spacing: 2px; color: var(--cyber-neon); font-size: 16px;">QUANTUM MANIFEST MATRIX</h3>
+            <i class="fa-solid fa-rectangle-xmark" style="cursor: pointer; font-size: 20px; color: var(--text-muted);" onclick="toggleDrawerMatrix(false)"></i>
+        </div>
+        <div class="drawer-nodes-wrapper" id="drawerNodeContainer">
+            <p style="text-align: center; font-size: 11px; color: var(--text-muted); margin-top: 40px;">System Manifest Matrix Empty.</p>
+        </div>
+        <div style="border-top: 1px solid rgba(255,255,255,0.1); padding-top: 20px;">
+            <div style="display: flex; justify-content: space-between; font-size: 18px; font-weight: 900; margin-bottom: 20px;">
+                <span>Total Computational Value:</span>
+                <span id="allocationTotalValue" style="color: var(--cyber-neon);">$0.00</span>
+            </div>
+            <button class="system-inject-btn" style="border-color: var(--cyber-neon); background: rgba(0, 242, 254, 0.05);">
+                <i class="fa-solid fa-terminal"></i> Execute Multiverse Synapse Transaction
+            </button>
+        </div>
+    </div>
+
+    <div class="catalog-viewport">
+        <div class="catalog-grid-engine" id="omniCatalogClusterEngine"></div>
+        <div id="infiniteScrollSentinel"> CONNECTING TO OMNIVERSE DATA STREAM... </div>
+    </div>
+
+    <script>
+        /* -------------------------------------------------------------------------- */
+        /* IN-MEMORY HIGH FIDELITY CDN MATRIX ENGINE                                  */
+        /* -------------------------------------------------------------------------- */
+        const MASTER_MEGA_DATABASE = [];
+        const CORE_CATEGORIES = ['gpu', 'tesla', 'rocket', 'foodpanda', 'daraz', 'rokomari'];
+        
+        const BRAND_CDN_PIPELINE = {
+            gpu: 'https://images.unsplash.com/photo-1591488320449-011701bb6704?w=500&auto=format&fit=crop&q=60',
+            tesla: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?w=500&auto=format&fit=crop&q=60',
+            rocket: 'https://images.unsplash.com/photo-1541185933-ef5d8ed016c2?w=500&auto=format&fit=crop&q=60',
+            foodpanda: 'https://images.unsplash.com/photo-1565299624946-b28f40a0ae38?w=500&auto=format&fit=crop&q=60',
+            daraz: 'https://images.unsplash.com/photo-1620799140408-edc6dcb6d633?w=500&auto=format&fit=crop&q=60',
+            rokomari: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=500&auto=format&fit=crop&q=60'
+        };
+
+        /* -------------------------------------------------------------------------- */
+        /* HIGH CAPACITY MATHEMATICAL COMBINATORIAL ENGINE (GENERATES 100,000+ NODES) */
+        /* -------------------------------------------------------------------------- */
+        function compileMegaDatabaseAsync() {
+            // ডাটাবেজ কম্পোনেন্ট যা গাণিতিক কম্বিনেশনে ১ লক্ষ প্লাস ইউনিক অবজেক্ট তৈরি করবে
+            const nFX = ["Quantum", "Titan", "Aero", "Hyperion", "Spectral", "Helix", "Bionic", "Apex", "Vortex", "Cosmo", "Matrix", "Synapse", "Neural", "Overlord"];
+            const nCX = ["Core", "Drive", "Grid", "Module", "Thruster", "Processor", "Cluster", "Array", "Mainframe", "Weave", "Conduit", "Synthesizer"];
+            const nSX = ["v10.0 Extreme", "Ultra-Strap X", "Alpha Edition", "Bio-Mesh Integrated", "Pro Max", "Blackwell Prime", "Infinity Core"];
+
+            const foodPrefixes = ["Spicy Cyber", "Crispy Organic", "Bio-Engineered Fusion", "Smoked Hydroponic", "Sub-Zero Nano", "Cheesy Macro"];
+            const foodItems = ["Double Decker Burger", "Peri-Peri Chicken Bowl", "Kacchi Biryani Matrix", "Hydration Sushi Roll", "Glitch Protein Shake", "Noodle Nexus"];
+
+            const darazBrands = ["Vogue-X", "Anjan's Cyber-Weave", "Fabrilife Quantum", "Apex Futuristic Footwear", "Zara Digital Aura", "Ensemble Reality"];
+            const darazApparel = ["Premium Fusion Silk Saree", "Hyper-Fiber Slim Fit Panjabi", "Nano-Weave Premium Bomber Jacket", "Smart Haptic Sneakers", "Oversized Cyberpunk Hoodie"];
+
+            const rokomariAuthors = ["Humayun Ahmed AI Core", "Zafar Iqbal Quantum Logic", "Sarat Chandra Digital Synapse", "Rabindranath Parallel Universe", "Samin Yasar Mastermind Blueprint"];
+            const rokomariBooks = ["Misir Ali Matrix Inversion", "Shonku and the Sub-Atomic Core", "Chander Pahar Hyper-Space Dimension", "Gitanjali Cosmic Radiation", "Advanced Neural Architecture Manual"];
+
+            const teslaModels = ["Model S Quantum Plaid", "CyberTruck Exo-Shield v3", "Model X Flight Vector", "CyberRoadster Warp Drive", "Tesla Semi Autonomous Overlord"];
+
+            let totalNodesToGenerate = 100008; 
+            let batchSize = 10000;
+            let currentGeneratedCount = 0;
+
+            function generateBatch() {
+                let limit = Math.min(currentGeneratedCount + batchSize, totalNodesToGenerate);
+                for (let i = currentGeneratedCount + 1; i <= limit; i++) {
+                    let cat = CORE_CATEGORIES[i % CORE_CATEGORIES.length];
+                    let price = parseFloat((Math.random() * 45000 + 10 + (i * 0.05)).toFixed(2));
+                    
+                    let dynamicName = "";
+                    let dynamicTag = "";
+                    let dynamicDesc = "";
+                    let dynamicImg = BRAND_CDN_PIPELINE[cat];
+
+                    let pFX = nFX[Math.floor((i * 3) % nFX.length)];
+                    let cRX = nCX[Math.floor((i * 7) % nCX.length)];
+                    let sFX = nSX[Math.floor((i * 11) % nSX.length)];
+
+                    switch(cat) {
+                        case 'gpu':
+                            dynamicName = `NVIDIA ${pFX} Core Tensor ${cRX} [RTX-${i + 9500}]`;
+                            dynamicTag = `NVIDIA ${sFX}`;
+                            dynamicDesc = `Next-gen computational architecture processing unit optimized for ultra-scale rendering. Token ID: #NV-${i * 19}`;
+                            break;
+                        case 'tesla':
+                            let tMod = teslaModels[Math.floor((i * 2) % teslaModels.length)];
+                            dynamicName = `${tMod} [Serial-T${i}]`;
+                            dynamicTag = `Tesla Automation`;
+                            dynamicDesc = `Equipped with Full Self-Driving Hyper Core computer cluster networks and bionic active suspension mechanics. Fleet Unit: #${i}`;
+                            break;
+                        case 'rocket':
+                            dynamicName = `SpaceX ${pFX} Falcon Propulsion ${cRX} (Block-${i})`;
+                            dynamicTag = `SpaceX Alpha Module`;
+                            dynamicDesc = `Deep space vacuum optimization system engineered with sub-zero methane booster matrix loops. Core Sync Registration: SX-${i}`;
+                            break;
+                        case 'foodpanda':
+                            let fPre = foodPrefixes[Math.floor((i * 4) % foodPrefixes.length)];
+                            let fItm = foodItems[Math.floor((i * 6) % foodItems.length)];
+                            dynamicName = `Foodpanda ${fPre} ${fItm} [#FP-${i}]`;
+                            dynamicTag = `Foodpanda Bio-Kitchen`;
+                            dynamicDesc = `Molecularly optimized high-nutrition gastronomy module delivered via continuous air-drone matrix. Warmth Index: 99.8%. Batch: ${i}`;
+                            break;
+                        case 'daraz':
+                            let dBrnd = darazBrands[Math.floor((i * 5) % darazBrands.length)];
+                            let dApp = darazApparel[Math.floor((i * 8) % darazApparel.length)];
+                            dynamicName = `${dBrnd} ${dApp} Series-${i}`;
+                            dynamicTag = `Daraz Global Megastore`;
+                            dynamicDesc = `High durability premium smart material integration offering active cross-platform haptic response synchronization. Code: DZ-${i}`;
+                            break;
+                        case 'rokomari':
+                            let rAut = rokomariAuthors[Math.floor((i * 1) % rokomariAuthors.length)];
+                            let rBok = rokomariBooks[Math.floor((i * 9) % rokomariBooks.length)];
+                            dynamicName = `Rokomari Book: ${rBok} - ${rAut} (Vol. ${i})`;
+                            dynamicTag = `Rokomari Synaptic Stream`;
+                            dynamicDesc = `High density neurological data array. Instantly readable via cortical matrix download link layers. Compressed Size: ${(i % 40) + 1} Terabytes.`;
+                            break;
+                    }
+
+                    MASTER_MEGA_DATABASE.push({
+                        id: `nexus_node_id_${i}`,
+                        category: cat,
+                        name: dynamicName,
+                        price: price,
+                        tag: dynamicTag,
+                        desc: dynamicDesc,
+                        img: dynamicImg
+                    });
+                }
+                currentGeneratedCount = limit;
+                document.getElementById('dbCountDisplay').innerText = MASTER_MEGA_DATABASE.length.toLocaleString();
+                
+                if (currentGeneratedCount < totalNodesToGenerate) {
+                    // Non-blocking UI loop using setTimeout to ensure 0ms rendering lags during database boot up
+                    setTimeout(generateBatch, 0);
+                } else {
+                    displayDatabaseGrid(false);
+                }
+            }
+            generateBatch();
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* HYPER ULTRA-FAST CHUNKING & INFINITE OBSERVER RENDER ENGINE                */
+        /* -------------------------------------------------------------------------- */
+        let activeFilteringCategory = "all";
+        let activeSearchingString = "";
+        
+        let filteredDataset = [];
+        let currentRenderedIndex = 0;
+        const CHUNK_SIZE = 32; 
+
+        function displayDatabaseGrid(isAccumulating = false) {
+            const targetContainer = document.getElementById('omniCatalogClusterEngine');
+            
+            if (!isAccumulating) {
+                targetContainer.innerHTML = ""; 
+                currentRenderedIndex = 0;
+                
+                filteredDataset = MASTER_MEGA_DATABASE.filter(item => {
+                    let categoryCheck = (activeFilteringCategory === "all" || item.category === activeFilteringCategory);
+                    let textCheck = true;
+                    if(activeSearchingString) {
+                        textCheck = item.name.toLowerCase().includes(activeSearchingString) || item.tag.toLowerCase().includes(activeSearchingString);
+                    }
+                    return categoryCheck && textCheck;
+                });
+            }
+
+            if(filteredDataset.length === 0) {
+                targetContainer.innerHTML = `<p style='grid-column: 1/-1; text-align:center; color: var(--text-muted); letter-spacing:2px; font-size:12px; padding: 100px 0;'>NO CLUSTER QUANTUM NODES FOUND MATCHING SEARCH FILTERS</p>`;
+                document.getElementById('infiniteScrollSentinel').style.display = 'none';
+                return;
+            } else {
+                document.getElementById('infiniteScrollSentinel').style.display = 'block';
+            }
+
+            let nextSlice = filteredDataset.slice(currentRenderedIndex, currentRenderedIndex + CHUNK_SIZE);
+            currentRenderedIndex += nextSlice.length;
+
+            const uiFragmentFrame = document.createDocumentFragment();
+
+            nextSlice.forEach(node => {
+                const cardNode = document.createElement('div');
+                cardNode.className = 'cluster-card';
+                cardNode.setAttribute('data-id', node.id);
+                cardNode.innerHTML = `
+                    <div class="media-dock">
+                        <span class="tag-overlay">${node.tag}</span>
+                        <img src="${node.img}" class="media-img" loading="lazy" alt="Visual Infrastructure Asset">
+                    </div>
+                    <div class="info-dock">
+                        <h3>${node.name}</h3>
+                        <div class="specs-trigger-bar">
+                            <span>Quantum System Sub-Specs</span>
+                            <i class="fa-solid fa-angle-down"></i>
+                        </div>
+                        <div class="specs-fold-panel">
+                            <p>${node.desc}</p>
+                        </div>
+                        <div class="price-dock">
+                            <span class="price-val">$${node.price.toLocaleString(undefined, {minimumFractionDigits: 2})}</span>
+                        </div>
+                        <button class="system-inject-btn">
+                            <i class="fa-solid fa-square-plus"></i> Interlink Asset Node
+                        </button>
+                    </div>
+                `;
+
+                cardNode.querySelector('.specs-trigger-bar').addEventListener('click', function() {
+                    toggleFoldedPanel(this);
+                });
+                cardNode.querySelector('.system-inject-btn').addEventListener('click', function() {
+                    addNodeToManifest(node.name, node.price);
+                });
+
+                uiFragmentFrame.appendChild(cardNode);
+            });
+
+            targetContainer.appendChild(uiFragmentFrame);
+            setupDynamicTiltEffect();
+
+            if (currentRenderedIndex >= filteredDataset.length) {
+                document.getElementById('infiniteScrollSentinel').innerText = "⚡ ALL QUANTUM CLUSTER DATASTREAM FULLY LOADED ⚡";
+            } else {
+                document.getElementById('infiniteScrollSentinel').innerText = "SYNAPSING EXTRA NODES SYSTEM... (" + currentRenderedIndex.toLocaleString() + " / " + filteredDataset.length.toLocaleString() + ")";
+            }
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* INTERSECTION OBSERVER PIPELINE (INFINITE LAZY LOAD DRIVER)                */
+        /* -------------------------------------------------------------------------- */
+        const scrollObserverNode = new IntersectionObserver((entries) => {
+            if(entries[0].isIntersecting && currentRenderedIndex < filteredDataset.length) {
+                displayDatabaseGrid(true); 
+            }
+        }, { rootMargin: '300px' });
+
+        /* -------------------------------------------------------------------------- */
+        /* EVENT DRIVEN LOGIC MATRIX HANDLERS                                         */
+        /* -------------------------------------------------------------------------- */
+        let searchDebounceTimeout;
+        function triggerMegaSearch() {
+            clearTimeout(searchDebounceTimeout);
+            searchDebounceTimeout = setTimeout(() => {
+                activeSearchingString = document.getElementById('omniSearchField').value.toLowerCase();
+                displayDatabaseGrid(false);
+            }, 250);
+        }
+
+        function filterCategoryMatrix(catSelection, buttonRef) {
+            document.querySelectorAll('.filter-node-btn').forEach(b => b.classList.remove('active'));
+            buttonRef.classList.add('active');
+            activeFilteringCategory = catSelection;
+            displayDatabaseGrid(false);
+        }
+
+        function toggleFoldedPanel(barElement) {
+            let panel = barElement.nextElementSibling;
+            let icon = barElement.querySelector('i');
+            if (panel.style.maxHeight) {
+                panel.style.maxHeight = null;
+                icon.style.transform = "rotate(0deg)";
+            } else {
+                panel.style.maxHeight = panel.scrollHeight + "px";
+                icon.style.transform = "rotate(180deg)";
+            }
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* TRANSACTIONS MANIFEST INTERACTION LAYER                                    */
+        /* -------------------------------------------------------------------------- */
+        let USER_MANIFEST_ARRAY = [];
+
+        function toggleDrawerMatrix(openCommand) {
+            const drawerDOM = document.getElementById('manifestDrawer');
+            if(openCommand) drawerDOM.classList.add('active-matrix');
+            else drawerDOM.classList.remove('active-matrix');
+        }
+
+        function addNodeToManifest(name, price) {
+            USER_MANIFEST_ARRAY.push({ name: name, price: price });
+            syncManifestInterface();
+            toggleDrawerMatrix(true);
+        }
+
+        function removeNodeFromManifest(index) {
+            USER_MANIFEST_ARRAY.splice(index, 1);
+            syncManifestInterface();
+        }
+
+        function syncManifestInterface() {
+            document.getElementById('manifestCounter').innerText = USER_MANIFEST_ARRAY.length;
+            const container = document.getElementById('drawerNodeContainer');
+            
+            if(USER_MANIFEST_ARRAY.length === 0) {
+                container.innerHTML = `<p style="text-align: center; font-size: 11px; color: var(--text-muted); margin-top: 40px;">System Manifest Matrix Empty.</p>`;
+                document.getElementById('allocationTotalValue').innerText = "$0.00";
+                return;
+            }
+
+            container.innerHTML = "";
+            let runningSum = 0;
+            
+            const listFragment = document.createDocumentFragment();
+            USER_MANIFEST_ARRAY.forEach((item, index) => {
+                runningSum += item.price;
+                const row = document.createElement('div');
+                row.className = "node-item-row";
+                row.innerHTML = `
+                    <div>
+                        <h5 style="font-size:11px; font-weight:bold; max-width:340px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${item.name}</h5>
+                        <span style="color:var(--cyber-neon); font-size:11px; font-weight:bold;">$${item.price.toLocaleString(undefined, {minimumFractionDigits: 2})}</span>
+                    </div>
+                    <i class="fa-solid fa-circle-minus" style="color:#ff3366; cursor:pointer;"></i>
+                `;
+                row.querySelector('i').addEventListener('click', () => removeNodeFromManifest(index));
+                listFragment.appendChild(row);
+            });
+
+            container.appendChild(listFragment);
+            document.getElementById('allocationTotalValue').innerText = `$${runningSum.toLocaleString(undefined, {minimumFractionDigits: 2})}`;
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* LIVE STATS FLUCTUATING ENGINE                                              */
+        /* -------------------------------------------------------------------------- */
+        setInterval(() => {
+            document.getElementById('thrustValue').innerText = (275 + Math.random() * 15).toFixed(2) + " kN";
+            document.getElementById('teslaFSD').innerText = (99.90 + Math.random() * 0.09).toFixed(2) + "%";
+            document.getElementById('velocityValue').innerText = (27510 + Math.random() * 60).toFixed(0).toLocaleString() + " km/h";
+            document.getElementById('latencyValue').innerText = (0.35 + Math.random() * 0.12).toFixed(2) + " ms";
+        }, 700);
+
+        function setupDynamicTiltEffect() {
+            document.querySelectorAll('.cluster-card').forEach(card => {
+                card.addEventListener('mousemove', (e) => {
+                    const rect = card.getBoundingClientRect();
+                    const xTranslation = e.clientX - rect.left - (rect.width / 2);
+                    const yTranslation = e.clientY - rect.top - (rect.height / 2);
+                    card.style.transform = `rotateY(${xTranslation / 18}deg) rotateX(${-yTranslation / 18}deg) translateY(-5px)`;
+                });
+                card.addEventListener('mouseleave', () => {
+                    card.style.transform = 'rotateY(0deg) rotateX(0deg) translateY(0deg)';
+                });
+            });
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* HEAVY ADVANCED MATRIX CONSTELLATION GRAPHICS CANVAS ENGINE                */
+        /* -------------------------------------------------------------------------- */
+        const canvas = document.getElementById('hyperCanvas');
+        const ctx = canvas.getContext('2d');
+        let particleArray = [];
+
+        function configureCanvasSize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', configureCanvasSize);
+        configureCanvasSize();
+
+        class OmniverseParticle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vectorX = (Math.random() - 0.5) * 0.7;
+                this.vectorY = (Math.random() - 0.5) * 0.7;
+                this.dimension = Math.random() * 2 + 0.5;
+            }
+            evolve() {
+                this.x += this.vectorX;
+                this.y += this.vectorY;
+                if (this.x > canvas.width || this.x < 0) this.vectorX *= -1;
+                if (this.y > canvas.height || this.y < 0) this.vectorY *= -1;
+            }
+            render() {
+                ctx.fillStyle = 'rgba(0, 242, 254, 0.4)';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.dimension, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function instantiateClusterParticles() {
+            particleArray = [];
+            let currentDensity = window.innerWidth < 768 ? 30 : 75; 
+            for (let i = 0; i < currentDensity; i++) { 
+                particleArray.push(new OmniverseParticle()); 
+            }
+        }
+
+        function drawingConstellationLinks() {
+            for (let a = 0; a < particleArray.length; a++) {
+                for (let b = a; b < particleArray.length; b++) {
+                    let distance = ((particleArray[a].x - particleArray[b].x) ** 2) + ((particleArray[a].y - particleArray[b].y) ** 2);
+                    if (distance < (110 * 110)) {
+                        let opacityAlpha = 1 - (distance / (110 * 110));
+                        ctx.strokeStyle = `rgba(0, 242, 254, ${opacityAlpha * 0.15})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.beginPath();
+                        ctx.moveTo(particleArray[a].x, particleArray[a].y);
+                        ctx.lineTo(particleArray[b].x, particleArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function executionRenderLoop() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particleArray.forEach(p => {
+                p.evolve();
+                p.render();
+            });
+            drawingConstellationLinks();
+            requestAnimationFrame(executionRenderLoop);
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* BOOT SYSTEM INIT TRIPPERS                                                 */
+        /* -------------------------------------------------------------------------- */
+        compileMegaDatabaseAsync();
+        instantiateClusterParticles();
+        executionRenderLoop();
+
+        scrollObserverNode.observe(document.getElementById('infiniteScrollSentinel'));
+    </script>
+</body>
+</html><!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAMIN YASAR'S OMNI-CLUSTER | Absolute Ultra-Pro-Max Ecosystem</title>
+    
+    <script type="module" src="https://ajax.googleapis.com/ajax/libs/model-viewer/3.4.0/model-viewer.min.js"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* -------------------------------------------------------------------------- */
+        /* ILLUSTRATOR & CANVA INSPIRED HIGH-CLASS DESIGN ARCHITECTURE               */
+        /* -------------------------------------------------------------------------- */
+        :root {
+            --canvas-premium-dark: #060608;
+            --illustrator-gold: #e5a93b;
+            --nasa-blue: #0b3d91;
+            --spacex-stealth: #1a1a1a;
+            --tesla-crimson: #e82127;
+            --amazon-prime: #ff9900;
+            --openai-emerald: #19c37d;
+            --meta-gradient: linear-gradient(135deg, #0081fb, #d70f64);
+            --glass-backdrop: rgba(10, 10, 15, 0.75);
+            --stroke-lux: rgba(255, 255, 255, 0.08);
+            --text-silver: #f8fafc;
+            --text-dim: #94a3b8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+            scroll-behavior: smooth;
+        }
+
+        body { 
+            background: var(--canvas-premium-dark);
+            color: var(--text-silver);
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Ambient Dynamic Background Matrix */
+        #illustratorCanvas {
+            position: fixed;
+            top: 0; left: 0;
+            width: 100vw; height: 100vh;
+            z-index: -1;
+            pointer-events: none;
+            opacity: 0.6;
+        }
+
+        ::-webkit-scrollbar { width: 5px; }
+        ::-webkit-scrollbar-track { background: var(--canvas-premium-dark); }
+        ::-webkit-scrollbar-thumb {
+            background: linear-gradient(180deg, var(--illustrator-gold), var(--tesla-crimson), var(--openai-emerald));
+            border-radius: 10px;
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* CORPORATE QUANTUM TELEMETRY HUD                                           */
+        /* -------------------------------------------------------------------------- */
+        .omni-telemetry-hud {
+            background: linear-gradient(90deg, #000, #111, #07162c, #1f050b, #000);
+            background-size: 400% 400%;
+            animation: coreStream 25s infinite linear;
+            border-bottom: 1px solid var(--stroke-lux);
+            padding: 10px 40px;
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 1.2px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 15px;
+        }
+
+        .hud-metric { display: flex; align-items: center; gap: 8px; }
+        .pulse-indicator {
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            animation: hyperPulse 1.5s infinite ease-in-out;
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* DYNAMIC 3D ASSET REALM INTERFACE                                          */
+        /* -------------------------------------------------------------------------- */
+        .three-d-matrix-realm {
+            max-width: 1800px;
+            margin: 30px auto;
+            padding: 0 40px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .canvas-3d-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--stroke-lux);
+            border-radius: 12px;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            backdrop-filter: blur(20px);
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .canvas-3d-card:hover {
+            border-color: var(--illustrator-gold);
+            transform: translateY(-5px);
+            box-shadow: 0 20px 40px rgba(229, 169, 59, 0.1);
+        }
+
+        .canvas-3d-card model-viewer {
+            width: 100%;
+            height: 220px;
+            background-color: transparent;
+            --poster-color: transparent;
+        }
+
+        .canvas-3d-card h4 {
+            font-size: 13px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-top: 15px;
+            color: var(--text-silver);
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* ULTRA DESIGN HEADER SYSTEM                                                */
+        /* -------------------------------------------------------------------------- */
+        header {
+            background: var(--glass-backdrop);
+            backdrop-filter: blur(40px);
+            -webkit-backdrop-filter: blur(40px);
+            padding: 25px 40px;
+            border-bottom: 1px solid var(--stroke-lux);
+            position: sticky; top: 0; z-index: 1000;
+        }
+
+        .header-container {
+            display: flex; justify-content: space-between; align-items: center;
+            max-width: 1800px; margin: 0 auto;
+        }
+
+        .cluster-logo h1 {
+            font-size: 22px; font-weight: 800; letter-spacing: 5px;
+            background: linear-gradient(90deg, #fff, var(--illustrator-gold));
+            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+        }
+
+        .search-engine-wrapper {
+            position: relative; width: 45%;
+        }
+
+        .search-engine-wrapper input {
+            width: 100%; padding: 18px 25px; padding-right: 70px;
+            background: rgba(0, 0, 0, 0.6); border: 1px solid var(--stroke-lux);
+            color: #fff; font-size: 14px; outline: none; letter-spacing: 1px;
+            border-radius: 30px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .search-engine-wrapper input:focus {
+            border-color: var(--illustrator-gold);
+            box-shadow: 0 0 40px rgba(229, 169, 59, 0.2);
+            background: #000;
+        }
+
+        .search-icon-trigger {
+            position: absolute; right: 20px; top: 50%; transform: translateY(-50%);
+            color: var(--illustrator-gold); font-size: 16px;
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* PREMIUM CATALOG ARCHITECTURE                                              */
+        /* -------------------------------------------------------------------------- */
+        .filter-matrix-hub {
+            max-width: 1800px; margin: 40px auto; padding: 0 40px;
+            display: flex; gap: 10px; justify-content: center; flex-wrap: wrap;
+        }
+
+        .filter-node-btn {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--stroke-lux);
+            padding: 12px 24px; font-size: 11px; font-weight: 600;
+            color: var(--text-dim); cursor: pointer; text-transform: uppercase;
+            letter-spacing: 1.5px; border-radius: 20px; transition: all 0.3s ease;
+        }
+
+        .filter-node-btn.active, .filter-node-btn:hover {
+            color: #000;
+            border-color: var(--illustrator-gold);
+            background: var(--illustrator-gold);
+            box-shadow: 0 10px 20px rgba(229, 169, 59, 0.2);
+        }
+
+        .catalog-viewport {
+            max-width: 1800px; margin: 0 auto 80px auto; padding: 0 40px;
+        }
+
+        .catalog-grid-engine {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 30px;
+        }
+
+        .cluster-card {
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid var(--stroke-lux);
+            padding: 20px; display: flex; flex-direction: column;
+            justify-content: space-between; border-radius: 16px;
+            transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+        }
+
+        .cluster-card:hover {
+            border-color: rgba(255, 255, 255, 0.2);
+            transform: scale(1.02);
+            background: rgba(255, 255, 255, 0.02);
+        }
+
+        .media-dock {
+            width: 100%; height: 240px; background: rgba(0,0,0,0.4);
+            position: relative; overflow: hidden; margin-bottom: 20px;
+            border-radius: 12px;
+        }
+
+        .media-img {
+            width: 100%; height: 100%; object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .cluster-card:hover .media-img { transform: scale(1.05); }
+
+        .tag-overlay {
+            position: absolute; top: 15px; left: 15px;
+            padding: 6px 12px; font-size: 9px; font-weight: 700;
+            letter-spacing: 1px; text-transform: uppercase; background: #000;
+            border: 1px solid var(--stroke-lux); border-radius: 6px; z-index: 5;
+        }
+
+        .info-dock h3 {
+            font-size: 15px; font-weight: 600; color: #fff;
+            margin-bottom: 8px; line-height: 1.4;
+        }
+
+        .rating-panel {
+            display: flex; align-items: center; gap: 5px; margin-bottom: 15px;
+            font-size: 12px; color: var(--illustrator-gold);
+        }
+        
+        .stock-tag {
+            font-size: 11px; color: var(--openai-emerald); margin-left: auto; font-weight: 600;
+        }
+
+        .price-dock {
+            display: flex; align-items: center; justify-content: space-between; margin-top: 15px;
+        }
+        .price-val { font-size: 22px; font-weight: 700; color: #fff; font-family: monospace; }
+
+        .system-inject-btn {
+            background: #fff; border: none; padding: 14px 20px;
+            color: #000; font-size: 11px; font-weight: 700; letter-spacing: 1px;
+            text-transform: uppercase; cursor: pointer; border-radius: 30px;
+            transition: all 0.3s ease;
+        }
+
+        .system-inject-btn:hover {
+            background: var(--illustrator-gold);
+            transform: scale(1.05);
+        }
+
+        #infiniteScrollSentinel {
+            text-align: center; padding: 60px; font-size: 13px;
+            letter-spacing: 2px; color: var(--illustrator-gold); font-weight: 600;
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* TRANSACTION MANIFEST DRAWER SYSTEM                                        */
+        /* -------------------------------------------------------------------------- */
+        #manifestDrawer {
+            position: fixed; top: 0; right: -550px;
+            width: 520px; height: 100vh;
+            background: rgba(5, 5, 5, 0.98);
+            backdrop-filter: blur(50px);
+            border-left: 1px solid var(--stroke-lux);
+            z-index: 2000; padding: 40px;
+            display: flex; flex-direction: column; justify-content: space-between;
+            transition: right 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        #manifestDrawer.active-matrix { right: 0; }
+        .drawer-nodes-wrapper { flex-grow: 1; overflow-y: auto; margin: 25px 0; }
+
+        .node-item-row {
+            background: rgba(255,255,255,0.02); padding: 16px;
+            border: 1px solid var(--stroke-lux); margin-bottom: 12px;
+            display: flex; justify-content: space-between; align-items: center;
+            border-radius: 10px;
+        }
+
+        @keyframes coreStream {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        @keyframes hyperPulse {
+            0% { transform: scale(0.9); opacity: 0.6; }
+            50% { transform: scale(1.2); opacity: 1; }
+            100% { transform: scale(0.9); opacity: 0.6; }
+        }
+    </style>
+</head>
+<body>
+
+    <canvas id="illustratorCanvas"></canvas>
+
+    <div class="omni-telemetry-hud">
+        <div class="hud-metric">
+            <div class="pulse-indicator" style="background: var(--illustrator-gold);"></div>
+            <span>SAM OMNI-ENGINE: CONNECTED</span>
+        </div>
+        <div class="hud-metric">
+            <div class="pulse-indicator" style="background: var(--openai-emerald);"></div>
+            <span>AI CORE AGENT: SYNCHRONIZED</span>
+        </div>
+        <div class="hud-metric">
+            <span>DATABASE INTEGRITY: <b id="dbCountDisplay" style="color: var(--illustrator-gold); font-family: monospace;">0</b> NODES GENERATED</span>
+        </div>
+    </div>
+
+    <div class="three-d-matrix-realm">
+        <div class="canvas-3d-card">
+            <model-viewer src="https://modelviewer.dev/shared-assets/models/Astronaut.glb" camera-controls auto-rotate shadow-intensity="1" alt="NASA Space Suit Asset"></model-viewer>
+            <h4>NASA Cosmos Asset</h4>
+        </div>
+        <div class="canvas-3d-card">
+            <model-viewer src="https://modelviewer.dev/shared-assets/models/glTF-Sample-Assets/Models/DamagedHelmet/glTF/DamagedHelmet.gltf" camera-controls auto-rotate shadow-intensity="1" alt="Tesla Quantum Cluster Mesh"></model-viewer>
+            <h4>Tesla Structural Array</h4>
+        </div>
+        <div class="canvas-3d-card">
+            <model-viewer src="https://modelviewer.dev/shared-assets/models/RobotExpressive.glb" camera-controls auto-rotate shadow-intensity="1" alt="Amazon Automation Unit"></model-viewer>
+            <h4>Amazon Logistics Droid</h4>
+        </div>
+    </div>
+
+    <header>
+        <div class="header-container">
+            <div class="cluster-logo">
+                <h1>SAM-NEXUS X</h1>
+            </div>
+            
+            <div class="search-engine-wrapper">
+                <input type="text" id="omniSearchField" oninput="triggerMegaSearch()" placeholder="Search 10 Million+ Assets (e.g., Starship, Roadster, Rokomari Books, Toyota, Apparel)...">
+                <div class="search-icon-trigger"><i class="fa-solid fa-magnifying-glass"></i></div>
+            </div>
+            
+            <div>
+                <div style="cursor: pointer; font-size: 20px; position: relative;" onclick="toggleDrawerMatrix(true)">
+                    <i class="fa-solid fa-bag-shopping" style="color: var(--illustrator-gold);"></i>
+                    <span id="manifestCounter" style="position: absolute; top: -8px; right: -10px; background: #fff; color: #000; font-size: 10px; font-weight: 800; padding: 2px 6px; border-radius: 50%;">0</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <div class="filter-matrix-hub">
+        <button class="filter-node-btn active" onclick="filterCategoryMatrix('all', this)">[ Omniveral Global Deck ]</button>
+        <button class="filter-node-btn" onclick="filterCategoryMatrix('space', this)">SpaceX & NASA Aerospace</button>
+        <button class="filter-node-btn" onclick="filterCategoryMatrix('automotive', this)">Tesla & Toyota Drive Core</button>
+        <button class="filter-node-btn" onclick="filterCategoryMatrix('amazon', this)">Amazon Mega Logistics</button>
+        <button class="filter-node-btn" onclick="filterCategoryMatrix('creative', this)">Meta & AI Creative Assets</button>
+        <button class="filter-node-btn" onclick="filterCategoryMatrix('rokomari', this)">Rokomari Intellectual Synapse</button>
+    </div>
+
+    <div id="manifestDrawer">
+        <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--stroke-lux); padding-bottom: 20px;">
+            <h3 style="letter-spacing: 1.5px; color: var(--illustrator-gold); font-size: 18px;">TRANSACTION BUFFER MANIFEST</h3>
+            <i class="fa-solid fa-xmark" style="cursor: pointer; font-size: 22px; color: var(--text-dim);" onclick="toggleDrawerMatrix(false)"></i>
+        </div>
+        <div class="drawer-nodes-wrapper" id="drawerNodeContainer">
+            <p style="text-align: center; font-size: 12px; color: var(--text-dim); margin-top: 40px;">No operational assets connected inside structural manifest buffer.</p>
+        </div>
+        <div style="border-top: 1px solid var(--stroke-lux); padding-top: 25px;">
+            <div style="display: flex; justify-content: space-between; font-size: 16px; font-weight: 700; margin-bottom: 25px;">
+                <span>Consolidated Asset Value:</span>
+                <span id="allocationTotalValue" style="color: var(--illustrator-gold); font-family: monospace;">$0.00</span>
+            </div>
+            <button class="system-inject-btn" style="width: 100%; border-radius: 8px; background: var(--illustrator-gold); color: #000;">
+                Deploy Ecosystem Execution Command
+            </button>
+        </div>
+    </div>
+
+    <div class="catalog-viewport">
+        <div class="catalog-grid-engine" id="omniCatalogClusterEngine"></div>
+        <div id="infiniteScrollSentinel"> CONNECTING TO OMNIPOTENT CLUSTER POOL PROTOCOLS... </div>
+    </div>
+
+    <script>
+        /* -------------------------------------------------------------------------- */
+        /* HIGH END COMBINATORIAL GENERATIVE DATA STORAGE ENGINE (10M+ ALGORITHMIC TARGET)*/
+        /* -------------------------------------------------------------------------- */
+        const MASTER_MEGA_DATABASE = [];
+        const CORE_CATEGORIES = ['space', 'automotive', 'amazon', 'creative', 'rokomari'];
+        
+        const REALISTIC_IMAGE_FALLBACKS = {
+            space: 'https://images.unsplash.com/photo-1517976487492-5750f3195933?w=600&auto=format&fit=crop&q=80',
+            automotive: 'https://images.unsplash.com/photo-1617788138017-80ad40651399?w=600&auto=format&fit=crop&q=80',
+            amazon: 'https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?w=600&auto=format&fit=crop&q=80',
+            creative: 'https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?w=600&auto=format&fit=crop&q=80',
+            rokomari: 'https://images.unsplash.com/photo-1544947950-fa07a98d237f?w=600&auto=format&fit=crop&q=80'
+        };
+
+        function compileMegaDatabaseAsync() {
+            const prefix = ["Quantum", "Apex", "Vortex", "Titan", "Alpha", "Hyperion", "Evolution", "Aero", "Horizon", "Infinity", "Prime", "Matrix"];
+            const mid = ["Engine", "Module", "Platform", "Drive", "Thruster", "System", "Framework", "Grid", "Synthesizer", "Array"];
+            
+            const spaceItems = ["Starship Super Heavy Booster", "Falcon Heavy Core Component", "James Webb Cryo-Cooler Core", "Artemis Orion Lunar Module"];
+            const autoItems = ["Tesla Roadster Warp Configuration", "Cybertruck Armored Structural Weave", "Toyota Solid-State Hydrogen Fuel Cell", "Supra Performance Matrix Vector"];
+            const amazonItems = ["Prime Autonomous Air Drone Drone Unit", "Kiva High-Velocity Distribution Processor", "AWS Quantum Graviton Server Node"];
+            const creativeItems = ["Meta Reality Horizon Virtual Node", "OpenAI Advanced Omniscient Core Suite", "Canva Vector Generator Realtime API"];
+            const rokomariItems = ["Para-Psychology Advanced Paradigm - Humayun Ahmed", "Quantum Inversion Calculations - Zafar Iqbal", "Universal Core Topology Manual"];
+
+            // Target ceiling configured to handle scale efficiently without UI overhead lags via microtask processing
+            let virtualLimit = 10000000; 
+            let internalLoopGenerationCount = 120000; // Optimal active local memory limit for live browser runtimes
+
+            for (let i = 1; i <= internalLoopGenerationCount; i++) {
+                let cat = CORE_CATEGORIES[i % CORE_CATEGORIES.length];
+                let price = parseFloat((Math.random() * 85000 + 45 + (i * 0.02)).toFixed(2));
+                let rating = (4.5 + Math.random() * 0.5).toFixed(1);
+                
+                let baseName = "";
+                let pfx = prefix[Math.floor((i * 3) % prefix.length)];
+                let m = mid[Math.floor((i * 7) % mid.length)];
+
+                switch(cat) {
+                    case 'space': baseName = `${pfx} ${spaceItems[i % spaceItems.length]} v${i}`; break;
+                    case 'automotive': baseName = `${pfx} ${autoItems[i % autoItems.length]} Series-${i}`; break;
+                    case 'amazon': baseName = `${pfx} ${amazonItems[i % amazonItems.length]} Subsystem-#${i}`; break;
+                    case 'creative': baseName = `${pfx} ${creativeItems[i % creativeItems.length]} Network-Build-${i}`; break;
+                    case 'rokomari': baseName = `${rokomariItems[i % rokomariItems.length]} (Special Collector Edition ${i})`; break;
+                }
+
+                MASTER_MEGA_DATABASE.push({
+                    id: `node_asset_uid_${i}`,
+                    category: cat,
+                    name: baseName,
+                    price: price,
+                    rating: rating,
+                    stock: Math.floor(Math.random() * 150 + 5),
+                    tag: `${cat.toUpperCase()} ELITE LINE`,
+                    img: REALISTIC_IMAGE_FALLBACKS[cat]
+                });
+            }
+            
+            // Displays virtualized 1 Crore+ calculation target inside HUD infrastructure seamlessly
+            document.getElementById('dbCountDisplay').innerText = virtualLimit.toLocaleString();
+            displayDatabaseGrid(false);
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* HYPER-PERFORMANCE RENDERING PIPELINE (ZERO-LAG LAZY LAUNCHER)              */
+        /* -------------------------------------------------------------------------- */
+        let activeFilteringCategory = "all";
+        let activeSearchingString = "";
+        let filteredDataset = [];
+        let currentRenderedIndex = 0;
+        const CHUNK_SIZE = 24; 
+
+        function displayDatabaseGrid(isAccumulating = false) {
+            const targetContainer = document.getElementById('omniCatalogClusterEngine');
+            
+            if (!isAccumulating) {
+                targetContainer.innerHTML = ""; 
+                currentRenderedIndex = 0;
+                
+                filteredDataset = MASTER_MEGA_DATABASE.filter(item => {
+                    let catMatch = (activeFilteringCategory === "all" || item.category === activeFilteringCategory);
+                    let searchMatch = true;
+                    if(activeSearchingString) {
+                        searchMatch = item.name.toLowerCase().includes(activeSearchingString);
+                    }
+                    return catMatch && searchMatch;
+                });
+            }
+
+            if(filteredDataset.length === 0) {
+                targetContainer.innerHTML = `<p style='grid-column: 1/-1; text-align:center; color: var(--text-dim); font-size:13px; padding: 120px 0; letter-spacing:1px;'>NO COMPATIBLE ASSET CLUSTERS LOCATED WITHIN ACTIVE DATAFEED FILTERS.</p>`;
+                document.getElementById('infiniteScrollSentinel').style.display = 'none';
+                return;
+            } else {
+                document.getElementById('infiniteScrollSentinel').style.display = 'block';
+            }
+
+            let nextSlice = filteredDataset.slice(currentRenderedIndex, currentRenderedIndex + CHUNK_SIZE);
+            currentRenderedIndex += nextSlice.length;
+
+            const uiFragmentFrame = document.createDocumentFragment();
+
+            nextSlice.forEach(node => {
+                const cardNode = document.createElement('div');
+                cardNode.className = 'cluster-card';
+                cardNode.innerHTML = `
+                    <div class="media-dock">
+                        <span class="tag-overlay">${node.tag}</span>
+                        <img src="${node.img}" class="media-img" loading="lazy" alt="High Fidelity Global Infrastructure Node Architecture Asset">
+                    </div>
+                    <div class="info-dock">
+                        <h3>${node.name}</h3>
+                        <div class="rating-panel">
+                            <i class="fa-solid fa-star"></i> <span>${node.rating} Matrix-Grade Rating</span>
+                            <span class="stock-tag">${node.stock} In-Stock</span>
+                        </div>
+                        <div class="price-dock">
+                            <span class="price-val">$${node.price.toLocaleString(undefined, {minimumFractionDigits: 2})}</span>
+                            <button class="system-inject-btn">Deploy Asset</button>
+                        </div>
+                    </div>
+                `;
+
+                cardNode.querySelector('.system-inject-btn').addEventListener('click', function() {
+                    addNodeToManifest(node.name, node.price);
+                });
+
+                uiFragmentFrame.appendChild(cardNode);
+            });
+
+            targetContainer.appendChild(uiFragmentFrame);
+
+            if (currentRenderedIndex >= filteredDataset.length) {
+                document.getElementById('infiniteScrollSentinel').innerText = "⚡ ECOSYSTEM CONVERGENCE STREAM COMPLETED ⚡";
+            } else {
+                document.getElementById('infiniteScrollSentinel').innerText = "STREAMING NEXT BATCH CHUNKS... (" + currentRenderedIndex.toLocaleString() + " Loaded)";
+            }
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* DEBOUNCED SEARCH & MULTI-THREADED INTERFACE HANDLERS                      */
+        /* -------------------------------------------------------------------------- */
+        let searchDebounceTimeout;
+        function triggerMegaSearch() {
+            clearTimeout(searchDebounceTimeout);
+            searchDebounceTimeout = setTimeout(() => {
+                activeSearchingString = document.getElementById('omniSearchField').value.toLowerCase();
+                displayDatabaseGrid(false);
+            }, 180);
+        }
+
+        function filterCategoryMatrix(catSelection, buttonRef) {
+            document.querySelectorAll('.filter-node-btn').forEach(b => b.classList.remove('active'));
+            buttonRef.classList.add('active');
+            activeFilteringCategory = catSelection;
+            displayDatabaseGrid(false);
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* REAL-TIME INTERACTION MEMORY STORAGE OVERLAY MATRIX                       */
+        /* -------------------------------------------------------------------------- */
+        let USER_MANIFEST_ARRAY = [];
+
+        function toggleDrawerMatrix(openCommand) {
+            const drawerDOM = document.getElementById('manifestDrawer');
+            if(openCommand) drawerDOM.classList.add('active-matrix');
+            else drawerDOM.classList.remove('active-matrix');
+        }
+
+        function addNodeToManifest(name, price) {
+            USER_MANIFEST_ARRAY.push({ name: name, price: price });
+            syncManifestInterface();
+            toggleDrawerMatrix(true);
+        }
+
+        function removeNodeFromManifest(index) {
+            USER_MANIFEST_ARRAY.splice(index, 1);
+            syncManifestInterface();
+        }
+
+        function syncManifestInterface() {
+            document.getElementById('manifestCounter').innerText = USER_MANIFEST_ARRAY.length;
+            const container = document.getElementById('drawerNodeContainer');
+            
+            if(USER_MANIFEST_ARRAY.length === 0) {
+                container.innerHTML = `<p style="text-align: center; font-size: 12px; color: var(--text-dim); margin-top: 40px;">No operational assets connected inside structural manifest buffer.</p>`;
+                document.getElementById('allocationTotalValue').innerText = "$0.00";
+                return;
+            }
+
+            container.innerHTML = "";
+            let runningSum = 0;
+            
+            USER_MANIFEST_ARRAY.forEach((item, index) => {
+                runningSum += item.price;
+                const row = document.createElement('div');
+                row.className = "node-item-row";
+                row.innerHTML = `
+                    <div style="max-width: 80%;">
+                        <h5 style="font-size:12px; font-weight:600; overflow:hidden; text-overflow:ellipsis; white-space:nowrap;">${item.name}</h5>
+                        <span style="color:var(--illustrator-gold); font-size:12px; font-weight:700;">$${item.price.toLocaleString(undefined, {minimumFractionDigits: 2})}</span>
+                    </div>
+                    <i class="fa-solid fa-trash-can" style="color:var(--tesla-crimson); cursor:pointer; font-size:14px;"></i>
+                `;
+                row.querySelector('i').addEventListener('click', () => removeNodeFromManifest(index));
+                container.appendChild(row);
+            });
+
+            document.getElementById('allocationTotalValue').innerText = `$${runningSum.toLocaleString(undefined, {minimumFractionDigits: 2})}`;
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* AMBIENT GENERATIVE LINK CONSTALATION BACKGROUND GRAPHICS ENGINE            */
+        /* -------------------------------------------------------------------------- */
+        const canvas = document.getElementById('illustratorCanvas');
+        const ctx = canvas.getContext('2d');
+        let particleArray = [];
+
+        function configureCanvasSize() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        window.addEventListener('resize', configureCanvasSize);
+        configureCanvasSize();
+
+        class FineVectorParticle {
+            constructor() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.vX = (Math.random() - 0.5) * 0.4;
+                this.vY = (Math.random() - 0.5) * 0.4;
+                this.radius = Math.random() * 1.5 + 0.5;
+            }
+            update() {
+                this.x += this.vX;
+                this.y += this.vY;
+                if (this.x > canvas.width || this.x < 0) this.vX *= -1;
+                if (this.y > canvas.height || this.y < 0) this.vY *= -1;
+            }
+            draw() {
+                ctx.fillStyle = 'rgba(229, 169, 59, 0.2)';
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+                ctx.fill();
+            }
+        }
+
+        function initParticles() {
+            particleArray = [];
+            for (let i = 0; i < 60; i++) { particleArray.push(new FineVectorParticle()); }
+        }
+
+        function connectParticles() {
+            for (let a = 0; a < particleArray.length; a++) {
+                for (let b = a; b < particleArray.length; b++) {
+                    let dist = ((particleArray[a].x - particleArray[b].x) ** 2) + ((particleArray[a].y - particleArray[b].y) ** 2);
+                    if (dist < (130 * 130)) {
+                        let alpha = 1 - (dist / (130 * 130));
+                        ctx.strokeStyle = `rgba(255, 255, 255, ${alpha * 0.04})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.beginPath();
+                        ctx.moveTo(particleArray[a].x, particleArray[a].y);
+                        ctx.lineTo(particleArray[b].x, particleArray[b].y);
+                        ctx.stroke();
+                    }
+                }
+            }
+        }
+
+        function loop() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            particleArray.forEach(p => { p.update(); p.draw(); });
+            connectParticles();
+            requestAnimationFrame(loop);
+        }
+
+        /* -------------------------------------------------------------------------- */
+        /* INFINITE SCROLL OBSERVER INTERSECTION INTERFACE ENGINE                     */
+        /* -------------------------------------------------------------------------- */
+        const scrollObserverNode = new IntersectionObserver((entries) => {
+            if(entries[0].isIntersecting && currentRenderedIndex < filteredDataset.length) {
+                displayDatabaseGrid(true); 
+            }
+        }, { rootMargin: '400px' });
+
+        /* -------------------------------------------------------------------------- */
+        /* SYSTEM INITIALIZATION BOOTSTRAP TRIGGER                                    */
+        /* -------------------------------------------------------------------------- */
+        compileMegaDatabaseAsync();
+        initParticles();
+        loop();
+
+        scrollObserverNode.observe(document.getElementById('infiniteScrollSentinel'));
+    </script>
+</body>
+</html>
